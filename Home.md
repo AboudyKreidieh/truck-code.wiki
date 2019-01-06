@@ -4,4 +4,6 @@ Welcome to the truck-code wiki!
 
 ## Installation
 
+* [Setup Instruction](https://github.com/AboudyKreidieh/truck-code/wiki/Setup-Instructions)
+
 ## Usage
