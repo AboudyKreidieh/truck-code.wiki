@@ -1,8 +1,3 @@
----
-header-includes:
-  - \usepackage{algorithm2e}
----
-
 # Table of Contents
 * [Introduction](#introduction)
 * [Procedure for Interpreting Messages](#procedure-for-interpreting-messages)
@@ -12,17 +7,15 @@ header-includes:
 J1939 is blank.
 
 # Procedure for Interpreting Messages
-\textbf{Add figure} sample j1939 message. All generic messages come in the form presented here, with the PDU format and PDU specific components dictating the type of message provided, and the trailing bytes depicting the content of the message.
+**Add figure** sample j1939 message. All generic messages come in the form presented here, with the PDU format and PDU specific components dictating the type of message provided, and the trailing bytes depicting the content of the message.
 
-\begin{itemize}
-    \item timestamp: A timestamp object with attributes for the hour, minute, second, and millisecond. This may be used 
-    \item priority:
-    \item pdu\_format:
-    \item pdu\_specific:
-    \item src\_address:
-    \item num\_bytes: number of trailing bytes describing the specific message.
-    \item data\_field[]: list of integer values representing the content bytes of the message (maximum 8 bytes).
-\end{itemize}
+* **timestamp**: A timestamp object with attributes for the hour, minute, second, and millisecond. This may be used 
+* **priority**:
+* **pdu\_format**:
+* **pdu\_specific**:
+* **src\_address**:
+* **num\_bytes**: number of trailing bytes describing the specific message.
+* **data\_field[]**: list of integer values representing the content bytes of the message (maximum 8 bytes).
 
 woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop
 
@@ -30,12 +23,10 @@ $$\text{PGN} = \text{pdu\_specific} + 2^8 \times \text{pdu\_format}$$
 
 In order to process J1939-formatted messages provided into their message specific format, a series of J1939 interpreter classes are implemented. These classes provide a sequence of common methods that may be used to systematically convert messages from the format seen in Fig.~\textbf{blank} to a more appropriate format as depicted in the J1939/71 standard. \textbf{blank}.
 
-\begin{itemize}
-    \item \texttt{convert} \texttt{(j1939\_pdu\_typ*} $\to$ \texttt{void*)}: This is the main method. It takes a PDU message, converts the data into its message specific format as dictated by the J1939/71 standard, and places the data in an object designed for that message. The message-specific associated with all interpreters can be found in \texttt{src/jbus/j1939\_struct.h}. For example, if the message is of type TURBO (or turbocharger), the object consists of attributes for the turbocharger speed and lube oil temperature. A pointer to the newly generated object is then returned by this methods for later used.
-    \item \texttt{publish (void* $\to$ NULL)}: Publishes the message derived from the convert method above to the pub/sub server under the same name as the message (e.g. TSC1).
-    \item \texttt{import}: (blank). This is mainly for post-processing purposes and in order to convert strings of data printed data back into their structured format. For example, this is used to parse the string of PDU messages depicted in Fig.~\textbf{blank} into a \texttt{j1939\_pdu\_typ} object.
-    \item \texttt{print}: This is used mostly for debugging purposes and to collect information from the trucks in real-time 
-\end{itemize}
+* **convert** (j1939\_pdu\_typ\* $\to$ void\*): This is the main method. It takes a PDU message, converts the data into its message specific format as dictated by the J1939/71 standard, and places the data in an object designed for that message. The message-specific associated with all interpreters can be found in \texttt{src/jbus/j1939\_struct.h}. For example, if the message is of type TURBO (or turbocharger), the object consists of attributes for the turbocharger speed and lube oil temperature. A pointer to the newly generated object is then returned by this methods for later used.
+* **publish** (void\* $\to$ NULL)}: Publishes the message derived from the convert method above to the pub/sub server under the same name as the message (e.g. TSC1).
+* **import**: (blank). This is mainly for post-processing purposes and in order to convert strings of data printed data back into their structured format. For example, this is used to parse the string of PDU messages depicted in Fig. **blank** into a *j1939\_pdu\_typ* object.
+* **print**: This is used mostly for debugging purposes and to collect information from the trucks in real-time 
 
 Algorithm~\ref{alg:j1939_process} describes the procedure through which a PDU message is converted to its message specific format. Before execution, a map of interpreters is constructed to match each interpreter with its PGN value. During execution, the task first checks the pub/sub server for new PDU-formatted messaged. If a new message is received, the PGN value of the message is computed from the PDU format and PDU specific values and used to determine which J1939 interpreter should be used to correctly process the message. The interpreter's \texttt{covert} method is used to convert the PDU-formatted message to its message specific format, and finally the converted message is published to the pub/sub server for use my other methods.
 
