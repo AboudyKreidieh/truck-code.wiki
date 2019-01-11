@@ -21,7 +21,7 @@ J1939 is blank.
 # Procedure for Interpreting Messages
 woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop
 
-<img align="center width="400" height="200" src="https://github.com/AboudyKreidieh/truck-code/blob/master/docs/img/eq_pgn.png">
+<img align="center" width="400" height="200" src="https://github.com/AboudyKreidieh/truck-code/blob/master/docs/img/eq_pgn.png">
 
 In order to process J1939-formatted messages provided into their message specific format, a series of J1939 interpreter classes are implemented. These classes provide a sequence of common methods that may be used to systematically convert messages from the format seen in Fig.~\textbf{blank} to a more appropriate format as depicted in the J1939/71 standard. \textbf{blank}.
 
