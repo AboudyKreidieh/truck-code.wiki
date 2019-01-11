@@ -1,7 +1,8 @@
 # Table of contents
-1. [Introduction](#introduction)
-2. [Overview of Processes](#overview-of-processes)
-3. [Communication Between Processes](#communication-between-processes)
+- [Introduction](#introduction)
+- [Overview of Processes](#overview-of-processes)
+    * [rd_jbus](#rd_jbus)
+- [Communication Between Processes](#communication-between-processes)
 
 # Introduction
 The processes spread out within the truck-code framework are responsible for **blank**. An overview of the list of processes available within the framework can be seen in Figure 1 below. These 
