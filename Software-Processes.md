@@ -2,6 +2,12 @@
 - [Introduction](#introduction)
 - [Overview of Processes](#overview-of-processes)
     * [rd_jbus](#rd_jbus)
+    * [rd_sensors](#rd_sensors)
+    * [comm](#comm)
+    * [long_out](#long_out)
+    * [ctrl_long](#ctrl_long)
+    * [log](#log)
+    * [dvi](#dvi)
 - [Communication Between Processes](#communication-between-processes)
 
 # Introduction
