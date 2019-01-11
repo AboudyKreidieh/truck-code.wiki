@@ -1,0 +1,15 @@
+# Introduction
+The processes spread out within the truck-code framework are responsible for **blank**. An overview of the list of processes available within the framework can be seen in Figure 1 below. These 
+
+
+# Communication Between Processes
+
+Processes communicate asynchronous messages with one another via a publish/subscribe interface within the QNX operating system called "Persistent Publish/Subcribe", or [PPS](http://www.qnx.com/developers/docs/qnxcar2/index.jsp?topic=%2Fcom.qnx.doc.qnxcar2.ppsref%2Ftopic%2Fhowppsworks.html). These message are often communicated to multiple processes simultaneously. For example, the J1939 messages that are communicated to the PPS server by the `rd_j1939` process is received by both the `ctrl_long` and `logger` processes.
+
+Interfacing with the publish/subscribe server is abstracted and handled by the `PubSub` object located with `src/utils/pub_sub.h`. This object is responsible for creating connections with the the appropriate PPS objects and handle the sending and receiving of messages. This is particularly helpful is users and developers wish to augment the existing codebase with new processes and features. In order to create a new `PubSub` object, type:
+
+```
+#include "utils/pub_sub.h"
+
+ps = PubSub()
+```
