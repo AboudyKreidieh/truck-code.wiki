@@ -13,7 +13,7 @@ Interfacing with the publish/subscribe server is abstracted and handled by the `
 ps = PubSub()
 ```
 
-The `PubSub` object is designed to handle publishing and subsctibing to specific objects within the framework. The names of these objects can be found within the `PPS_ALLOWED` list within the same header file (see our documentation). In order to subscribe to one of these objects, simply type:
+The `PubSub` object is designed to handle publishing and subsctibing to specific objects within the framework. The names of these objects can be found within the `SUBSCRIBE_ALLOWED` list within the same header file (see our documentation). In order to subscribe to one of these objects, simply type:
 ```c++
 ps.subscribe("TSC1")
 ```
