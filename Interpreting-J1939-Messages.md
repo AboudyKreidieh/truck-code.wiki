@@ -1,12 +1,13 @@
 # Table of Contents
 * [Introduction](#introduction)
+* [Description of J1939 Messages](#description-of-j1939-messages)
 * [Procedure for Interpreting Messages](#procedure-for-interpreting-messages)
 * [Interpretable J1939 Messages](#interpretable-j1939-messages)
 
 # Introduction
 J1939 is blank.
 
-# Procedure for Interpreting Messages
+# Description of J1939 Messages
 **Add figure** sample j1939 message. All generic messages come in the form presented here, with the PDU format and PDU specific components dictating the type of message provided, and the trailing bytes depicting the content of the message.
 
 * **timestamp**: A timestamp object with attributes for the hour, minute, second, and millisecond. This may be used 
@@ -17,6 +18,7 @@ J1939 is blank.
 * **num\_bytes**: number of trailing bytes describing the specific message.
 * **data\_field[]**: list of integer values representing the content bytes of the message (maximum 8 bytes).
 
+# Procedure for Interpreting Messages
 woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop
 
 $$\text{PGN} = \text{pdu\_specific} + 2^8 \times \text{pdu\_format}$$
