@@ -1,3 +1,13 @@
+---
+header-includes:
+  - \usepackage{algorithm2e}
+---
+
+# Table of Contents
+* [Introduction](#introduction)
+* [Procedure for Interpreting Messages](#procedure-for-interpreting-messages)
+* [Interpretable J1939 Messages](#interpretable-j1939-messages)
+
 # Introduction
 J1939 is blank.
 
@@ -15,6 +25,7 @@ J1939 is blank.
 \end{itemize}
 
 woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop
+
 \begin{equation}
     \text{PGN} = \text{pdu\_specific} + 2^8 \times \text{pdu\_format}
 \end{equation}
@@ -55,5 +66,3 @@ Algorithm~\ref{alg:j1939_process} describes the procedure through which a PDU me
 
 # Interpretable J1939 Messages
 Only a sub
-* s
-    * 1
