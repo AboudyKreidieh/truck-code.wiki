@@ -63,4 +63,9 @@ Algorithm~\ref{alg:j1939_process} describes the procedure through which a PDU me
 \end{algorithm}
 
 # Interpretable J1939 Messages
-Only a sub
+Only a subset of the J1939 message are available within the truck-code framework. These messages are:
+
+| Message type | Description |
+| ------------ | ----------- |
+| TSC1         | blank       |
+| EEC1         | blank       |
