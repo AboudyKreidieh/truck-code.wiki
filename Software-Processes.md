@@ -1,3 +1,5 @@
+.. contents:: # Table of contents
+
 # Introduction
 The processes spread out within the truck-code framework are responsible for **blank**. An overview of the list of processes available within the framework can be seen in Figure 1 below. These 
 
