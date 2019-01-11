@@ -10,11 +10,11 @@ The `PubSub` object is designed to handle publishing and subsctibing to specific
 ```c++
 ps.subscribe("TSC1")
 ```
-where "TSC1" can be replaced with other valid string variables. If an invalid variable is provided, the following error is raised:
+where *TSC1* can be replaced with other valid string variables. If an invalid variable is provided, the following error is raised:
 ```
 Error: Variable "blank" cannot be subscribed.
 ```
-where blank will be the name of the variable. In order to retrieve subscription results from all variables that have changed, type:
+where *blank* will be the name of the variable. In order to retrieve subscription results from all variables that have changed, type:
 ```c++
 res = ps.get_subscription_results()
 ```
@@ -27,3 +27,4 @@ If alternatively you would like to use the `PubSub` object for publishing new me
 TSC1 = new j1939_tsc1_typ()
 ps.publish("TSC1", TSC1)
 ```
+where, again, *TSC1* can be replaced with the appropriate object. If the object is not available in the `PUBLISH_ALLOWED` object, this will once again through an error message.
