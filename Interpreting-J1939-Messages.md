@@ -32,7 +32,7 @@ In order to process J1939-formatted messages provided into their message specifi
 
 Algorithm~\ref{alg:j1939_process} describes the procedure through which a PDU message is converted to its message specific format. Before execution, a map of interpreters is constructed to match each interpreter with its PGN value. During execution, the task first checks the pub/sub server for new PDU-formatted messaged. If a new message is received, the PGN value of the message is computed from the PDU format and PDU specific values and used to determine which J1939 interpreter should be used to correctly process the message. The interpreter's \texttt{covert} method is used to convert the PDU-formatted message to its message specific format, and finally the converted message is published to the pub/sub server for use my other methods.
 
-![](https://github.com/AboudyKreidieh/truck-code/blob/master/docs/img/alg_process_j1939.png)
+<center> ![](https://github.com/AboudyKreidieh/truck-code/blob/master/docs/img/alg_process_j1939.png) </center>
 
 \begin{algorithm}
 \caption{Process J1939 messages}\label{alg:j1939_process}
