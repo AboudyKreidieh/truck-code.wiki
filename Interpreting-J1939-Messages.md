@@ -37,7 +37,27 @@ Algorithm~\ref{alg:j1939_process} describes the procedure through which a PDU me
 # Interpretable J1939 Messages
 Only a subset of the J1939 message are available within the truck-code framework. These messages are:
 
-| Message type | Description |
-| ------------ | ----------- |
-| TSC1         | blank       |
+| Message type | Description                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------- |
+| TSC1         | The override control mode defines which sort of command is used:                             |
+|              | 00 Override disabled - Disable any existing control commanded by the source of this command. |
+
+01 Speed control - Govern speed to the included “desired speed” value.
+10 Torque control - Control torque to the included “desired torque” value.
+11 Speed/torque limit control - Limit speed and/or torque based on the included limit values.  The speed limit governor is a droop governor where the speed limit value defines the speed at the maximum torque available during this operation.
+
+If a device wants to know whether it has access to the engine, there are several possibilities:
+
+a. Comparing its command with the actual engine broadcasts.
+b. Looking at command modes from other devices.
+c. Looking to the engine and retarder torque mode.
+
+Remarks:
+
+a. The realization of a torque limit (minimum selection) is possible by setting the speed limit to a high value (0xFAFF).
+b. The realization of a speed limit (minimum selection) is possible by setting the torque limit to a high value (0xFA).
+c. Limiting the retarder torque means to limit the magnitude of the torque request.  As the brake torque is represented by negative torque values, the limitation must be done by a maximum selection of the requested torque and the retarder internal torque signals.
+d. For torque increasing functions, time limits for the torque or speed value (command) and the direct modes are desirable.
+
+e. The selection of which device has control of the engine's speed or torque depends on the override mode priority (see SPN 897) with the highest priority device gaining control.  In the case of two devices with identical priority, the engine responds to speed/torque control commands over speed/torque limit commands and will act on the speed or torque commands on a first come, first served basis.  The torque limit will be a “lowest wins” selection (e.g., if one device commands 60% limit and another 80% limit, then the engine will limit torque to 60%).  Figure SPN695_A provides a flowchart of the torque/speed control priority selection logic.       |
 | EEC1         | blank       |
