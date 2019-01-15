@@ -1,8 +1,12 @@
+# Table of Contents
+- [Introduction](#introduction)
+- [Overview of QNX PPS](#overview-of-qnx-pps)
+- [Sending and Receiving Messages](#sending-and-receiving-messages)
 
 # Introduction
 blank
 
-# Overview of QNX's Persistent Publish/Subscribe
+# Overview of QNX PPS
 blank
 
 # Sending and Receiving Messages
