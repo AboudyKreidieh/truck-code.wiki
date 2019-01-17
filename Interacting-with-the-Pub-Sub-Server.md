@@ -48,7 +48,7 @@ If alternatively you would like to use the `PubSub` object for publishing new me
 ```c++
 #include "jbus/j1939_struct.h"
 
-TSC1 = new j1939_tsc1_typ()
+j1939_tsc1_typ *TSC1 = new j1939_tsc1_typ()
 ps.publish("TSC1", TSC1)
 ```
 where, again, *TSC1* can be replaced with the appropriate object. If the object is not available in the `PUBLISH_ALLOWED` object, this will once again through an error message.
