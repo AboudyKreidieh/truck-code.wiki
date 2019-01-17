@@ -23,7 +23,7 @@ minute::04
 
 # Sending and Receiving Messages
 
-Interfacing with the publish/subscribe server is abstracted and handled by the `PubSub` object located with `src/utils/pub_sub.h`. This object is responsible for creating connections with the the appropriate PPS objects and handle the sending and receiving of messages. This is particularly helpful is users and developers wish to augment the existing codebase with new processes and features. In order to create a new `PubSub` object, type:
+Interfacing with the publish/subscribe server is abstracted in this framework and handled by the `PubSub` object located with `src/utils/pub_sub.h`. This object is responsible for creating connections with the the appropriate PPS objects and handle the sending and receiving of messages. This is particularly helpful is users and developers wish to augment the existing codebase with new processes and features. In order to create a new `PubSub` object, type:
 ```c++
 #include "utils/pub_sub.h"
 
