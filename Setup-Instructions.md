@@ -1,4 +1,4 @@
-# Installing the Framework
+## Installing the Framework
 
 In order to install 
 
@@ -12,7 +12,7 @@ Next, install the binaries locally by running the following command:
 make install
 ```
 
-# Testing
+## Testing
 
 Tests are an integral feature for ensuring that the codebase is functioning as expected prior to deployment. To this end, all individual features are tested using the Boost.Test [Unit Test Framework](https://www.boost.org/doc/libs/1_43_0/libs/test/doc/html/utf.html). If you have just installed this repository or and planning to develop features on top of the current codebase, it is *highly recommeneded* that you run the tests locally. To install Boost.Test on a Debian-style Linux system (e.g. QNX) run:
 
@@ -26,7 +26,7 @@ Once you have installed Boost.Test, you can run the tests by calling:
 blank
 ```
 
-# Documentation
+## Documentation
 
 All classes, files, and methods are documented using the [Doxygen](http://www.doxygen.nl/) framework. This documentation can be found online at [here](https://aboudykreidieh.github.io/truck-code/), and can be located locally from within the docs/ folder of the repository.
 
