@@ -19,7 +19,7 @@ second::38
 hour::17
 minute::04
 ```
-This object and unique attributes within the object can be created, modified, and deleted in real-time via method calls from the pps package. or through default c++ methods such as `open()` `read()`, and `sprintf()` while using the `O_WRONLY` to publish only, and `O_RDWR` to publish and subscribe.
+This object and unique attributes within the object can be created, modified, and deleted in real-time via method calls from the pps package. or through default c++ methods such as `open()` `read()`, and `sprintf()` while using the `O_WRONLY` flag to publish only, and the `O_RDWR` flag to publish and subscribe.
 
 # Sending and Receiving Messages
 
