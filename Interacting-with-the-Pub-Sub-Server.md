@@ -2,6 +2,7 @@
 - [Introduction](#introduction)
 - [Overview of QNX PPS](#overview-of-qnx-pps)
     * [PPS Objects](#pps-objects)
+    * [Subscribing to Objects](#subscribing-to-objects)
 - [Sending and Receiving Messages](#sending-and-receiving-messages)
 
 # Introduction
