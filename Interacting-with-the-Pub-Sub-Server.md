@@ -28,7 +28,7 @@ This object and unique attributes within the object can be created, modified, an
 
 ## Subscribing to Objects
 
-Subscriptions in PPS are handle by subscribing to individual objects. This can be done in one of two modes, **full** or **delta**. In full mode, the entire published object is returned whenever an subscriber calls for it. Alternately, in delta mode, only the attributes that have been added, modified, or deleted are returned to the subscriber. This latter method is used by this framework to ensure computational efficiency. For examples of how this is performed with the pps package, review the section of the resource in the introduction titled "Decoding PPS data" and check out our [source code]() on subscribing to and updating messages.
+Subscriptions in PPS are handle by subscribing to individual objects. This can be done in one of two modes, *full* or *delta*. In full mode, the entire published object is returned whenever an subscriber calls for it. Alternately, in delta mode, only the attributes that have been added, modified, or deleted are returned to the subscriber. This latter method is used by this framework to ensure computational efficiency. For examples of how this is performed with the pps package, review the section of the resource in the introduction titled "Decoding PPS data" and check out our [source code]() on subscribing to and updating messages.
 
 # Sending and Receiving Messages
 
