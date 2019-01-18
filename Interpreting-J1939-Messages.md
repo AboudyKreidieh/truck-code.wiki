@@ -32,7 +32,7 @@ Individual interpreters are access through the PGN value that is unique to each 
 ```c++
 #include "jbus/j1939_utils.h"
 
-j1939_pdu_typ *pdu;  \\ a PDU message that has been identified to be TSC1 type 
+j1939_pdu_typ *pdu;  // a PDU message that has been identified to be TSC1 type 
 void *interpreted_message = interpreters[TSC1]->convert(pdv)
 ```
 
