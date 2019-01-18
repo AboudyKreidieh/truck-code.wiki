@@ -24,13 +24,13 @@ woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop 
 All interpreters are stored in a hash table used to quickly access individual interpreters in a compact sense. This interpreter mapping mapping is collected as follows:
 ```c++
 #include <map>
-#include "jbus/j1939_interpreters.h"
+#include "jbus/j1939_interpreters.h"  // get_interpreters
 
 <map, J1939Interpreter*> interpreters = get_interpreters()
 ```
 Individual interpreters are access through the PGN value that is unique to each interpreter. For example, to use the interpreter mapping to interpret a TSC1 message, this is done as follows:
 ```c++
-#include "jbus/j1939_utils.h"
+#include "jbus/j1939_utils.h"  // TSC1
 
 j1939_pdu_typ *pdu;  // a PDU message that has been identified to be TSC1 type 
 void *interpreted_message = interpreters[TSC1]->convert(pdv)
