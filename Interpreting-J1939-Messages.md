@@ -21,6 +21,21 @@ J1939 is blank.
 # Procedure for Interpreting Messages
 woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop woop
 
+All interpreters are stored in a hash table used to quickly access individual interpreters in a compact sense. This interpreter mapping mapping is collected as follows:
+```c++
+#include <map>
+#include "jbus/j1939_interpreters.h"
+
+<map, J1939Interpreter*> interpreters = get_interpreters()
+```
+Individual interpreters are access through the PGN value that is unique to each interpreter. For example, to use the interpreter mapping to interpret a TSC1 message, this is done as follows:
+```c++
+#include "jbus/j1939_utils.h"
+
+j1939_pdu_typ *pdu;  \\ a PDU message that has been identified to be TSC1 type 
+void *interpreted_message = interpreters[TSC1]->convert(pdv)
+```
+
 <center><img width="300" src="https://github.com/AboudyKreidieh/truck-code/blob/master/docs/img/eq_pgn.png"></center>
 
 In order to process J1939-formatted messages provided into their message specific format, a series of J1939 interpreter classes are implemented. These classes provide a sequence of common methods that may be used to systematically convert messages from the format seen in Fig.~\textbf{blank} to a more appropriate format as depicted in the J1939/71 standard. \textbf{blank}.
