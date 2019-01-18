@@ -33,7 +33,7 @@ Individual interpreters are access through the PGN value that is unique to each 
 #include "jbus/j1939_utils.h"  // TSC1
 
 j1939_pdu_typ *pdu;  // a PDU message that has been identified to be TSC1 type 
-void *interpreted_message = interpreters[TSC1]->convert(pdv)
+void *interpreted_message = interpreters[TSC1]->convert(pdu)
 ```
 
 <center><img width="300" src="https://github.com/AboudyKreidieh/truck-code/blob/master/docs/img/eq_pgn.png"></center>
