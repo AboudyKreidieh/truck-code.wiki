@@ -80,7 +80,7 @@ Only a subset of the J1939 message are available within the truck-code framework
 
 ### TSC1
 
-#### Engine Override Control Mode (0-3):
+**Engine Override Control Mode** (0-3):
 
 The override control mode defines which sort of command is used:
 * 00 Override disabled - Disable any existing control commanded by the source of this command.
