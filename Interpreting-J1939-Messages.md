@@ -505,15 +505,186 @@ This is the maximum amount of torque that the engine can immediately deliver as 
 
 ### EEC1
 
+**Engine Torque Mode** (0-15):
+
+State signal which indicates which engine torque mode is currently generating, limiting, or controlling the torque.  Note that the modes are not in prioritized order. Not all modes may be relevant for a given device.  Some devices may not implement all functions.  For typical priorities refer to Figures SPN512_A and SPN512_B for engine control.  The data type of this parameter is measured.  
+
+Mode 0000b means “No request”: engine torque may range from 0 to full load only due to low idle governor output.
+
+Modes 0001b to 1110b indicate that there is either a torque request or the identified function is currently controlling the engine: engine torque may range from 0 (no fueling) to the upper limit.
+
+**Actual Engine - Percent Torque High Resolution** (0-0.875%):
+
+This parameter displays an additional torque in percent of the reference engine torque.
+
+When the MSB is set to 1, this parameter is not available.  When the MSB is set to 0, bits 1 to 3 indicate the desired torque with resolution of 0.125%/bit . Range is from 0 to 0.875% of reference torque.  
+
+The parameter is used in combination with SPN 513 Actual Engine Torque. The resulting actual engine torque will be calculated by adding these two parameters.
+
+**Driver's Demand Engine - Percent Torque** (-125 to 125%):
+
+The requested torque output of the engine by the driver. It is based on input from the following requestors external to the powertrain: operator (via the accelerator pedal), cruise control and/or road speed limit governor. Dynamic commands from internal powertrain functions such as smoke control, low- and high-speed engine governing; ASR and shift control are excluded from this calculation. The data is transmitted in indicated torque as a percent of the reference engine torque. See PGN 65251 for the engine configuration message. Several status bits are defined separately to indicate the request which is currently being honored. This parameter may be used for shift scheduling.
+
+**Actual Engine - Percent Torque** (-125 to 125%):
+
+The calculated output torque of the engine.  The data is transmitted in indicated torque as a percent of reference engine torque (see the engine configuration message, PGN 65251).  The engine percent torque value will not be less than zero and it includes the torque developed in the cylinders required to overcome friction.
+
+**Engine Speed** (0-8031.875 RPM):
+
+Actual engine speed which is calculated over a minimum crankshaft angle of 720 degrees divided by the number of cylinders.
+
+**Source Address of Controlling Device for Engine Control** (0-255):
+
+The source address of the SAE J1939 device currently controlling the engine.  It is used to expand the torque mode parameter (see SPN 899) in cases where control is in response to an ECU that is not listed in Table SPN899_A.  Its value may be the source address of the ECU transmitting the message (which means that no external SAE J1939 message is providing the active command) or the source address of the SAE J1939 ECU that is currently providing the active command in a TSC1 (see PGN 0) or similar message.  Note that if this parameter value is the same as the source address of the device transmitting it, the control may be due to a message on a non-J1939 data link such as SAE J1922 or a proprietary link.
+
+**Engine Starter Mode** (0-15):
+
+There are several phases in a starting action and different reasons why a start cannot take place.
+* 0000 - start not requested
+* 0001 - starter active, gear not engaged
+* 0010 - starter active, gear engaged
+* 0011 - start finished; starter not active after having been actively engaged (after 50ms mode goes to 0000)
+* 0100 - starter inhibited due to engine already running
+* 0101 - starter inhibited due to engine not ready for start (preheating)
+* 0110 - starter inhibited due to driveline engaged or other transmission inhibit
+* 0111 - starter inhibited due to active immobilizer
+* 1000 - starter inhibited due to starter over-temp
+* 1001-1011 - Reserved
+* 1100 - starter inhibited - reason unknown
+* 1101 - error (legacy implementation only, use 1110)
+* 1110 - error
+* 1111 - not available
+
+**Engine Demand – Percent Torque** (-125 to 125%):
+
+The requested torque output of the engine by all dynamic internal inputs, including smoke control, noise control and low and high speed governing.
+
 ### ETC2
+
+**Transmission Selected Gear** (-125 to 125):
+The gear that the transmission will attempt to achieve during the current shift if a shift is in progress, or the next shift if one is pending (i.e., waiting for torque reduction to initiate the shift).
+
+**Transmission Actual Gear Ratio** (0-64.255):
+
+The gear currently engaged in the transmission or the last gear engaged while the transmission is in the process of shifting to the new or selected gear.  Transitions toward a destination gear will not be indicated.  Once the selected gear has been engaged then Transmission Current Gear (SPN 525) will reflect that gear.
+
+**Transmission Requested Range** (0-255 per byte):
+
+Range selected by the operator.  Characters may include P, Rx, Rx-1...R2, R1, R, Nx, Nx-1...N2, N1, N, D, D1, D2..., Dx, L, L1, L2..., Lx-1, 1, 2, 3,...  If only one displayed character is required, the second character shall be used and the first character shall be a space (ASCII 32) or a control character (ASCII 0 to 31).  If the first character is a control character, refer to the manufacturer’s application document for definition.
+
+**Transmission Current Range** (0-255 per byte):
+
+Range currently being commanded by the transmission control system. Characters may include P, Rx, Rx-1...R2, R1, R, Nx, Nx-1...N2, N1, N, D, D1, D2..., Dx, L, L1, L2..., Lx-1, 1, 2, 3,... If only one displayed character is required, the second character shall be used and the first character shall be a space (ASCII 32) or a control character (ASCII 0 to 31).  If the first character is a control character, refer to the manufacturer’s application document for definition.
 
 ### GFI2
 
+**Engine Fuel Flow Rate 1** (0 to 6425.5 m^3/h):
+
+The rate at which the fuel is flowing through a fuel valve.
+
+**Engine Fuel Flow Rate 2** (0 to 6425.5 m^3/h):
+
+The rate at which the fuel is flowing through a fuel valve.
+
+**Engine Fuel Valve 1 Position** (0-100%):
+
+The position of a gaseous fuel valve that is metering the fuel flow to the engine.  0% indicates no fuel flow through valve and 100% means maximum fuel flow through valve.
+
+**Engine Fuel Valve 2 Position** (0-100%):
+
+The position of a gaseous fuel valve that is metering the fuel flow to the engine.  0% indicates no fuel flow through valve and 100% means maximum fuel flow through valve.
+
 ### EI
+
+**Engine Pre-filter Oil Pressure** (0-1000 kPa):
+
+Gage pressure of the engine oil before the oil reaches the oil filter.
+
+**Engine Exhaust Gas Pressure** (-250 to 251.99 kPa):
+
+Gage pressure of the exhaust gasses as measured at the turbine inlet of the turbocharger.
+
+**Engine Fuel Rack Position** (0-100%):
+
+Measured position of the engine fuel rack. A value of 0% rack represents no fueling and a value of 100% rack represents maximum fueling.
+
+**Engine Gas Mass Flow Rate 1** (0-3212.75 kg/h):
+
+Gas mass flow rate delivered to an engine through its first fuel control system.  See SPN 3467 for the second fuel control system.
+
+**Instantaneous Estimated Brake Power** (0-32127.5 kW):
+
+Estimate of the power developed by the engine.
 
 ### FD
 
+**Estimated Percent Fan Speed** (0-100%):
+
+Estimated fan speed as a ratio of the fan drive (current speed) to the fully engaged fan drive (maximum fan speed).  A two state fan (off/on) will use 0% and 100% respectively.  A three state fan (off/intermediate/on) will use 0%, 50% and 100% respectively.  A variable speed fan will use 0% to 100%. Multiple fan systems will use 0 to 100% to indicate the percent cooling capacity being provided.
+
+Note that the intermediate fan speed of a three state fan will vary with different fan drives, therefore 50% is being used to indicate that the intermediate speed is required from the fan drive.
+
+**Fan Drive State** (0-15):
+
+This parameter is used to indicate the current state or mode of operation by the fan drive.
+* 0000 - Fan off: Used to indicate that the fan clutch is disengaged and the fan is inactive.
+* 0001 - Engine system–General: Used to indicate that the fan is active due to an engine system not otherwise defined.
+* 0010 - Excessive engine air temperature: Used to indicate that the fan is active due to high air temperature.
+* 0011 - Excessive engine oil temperature: Used to indicate that the fan is active due to high oil temperature.
+* 0100 - Excessive engine coolant temperature: Used to indicate that the fan is active due to high coolant temperature.
+* 0101 - Excessive transmission oil temperature: Used to indicate fan is active due to excessive transmission oil temperature.
+* 0110 - Excessive hydraulic oil temperature: Used to indicate fan is active due to excessive hydraulic oil temperature.
+* 0111 - Default Operation: Used to indicate fan is active due to a error condition resulting in default operation.
+* 1000 - Not defined
+* 1001 - Manual control: Used to indicate that the fan is active as requested by the operator.
+* 1010 - Transmission retarder: Used to indicate that the fan is active as required by the transmission retarder.
+* 1011 - A/C system: Used to indicate that the fan is active as required by the air conditioning system.
+* 1100 - Timer: Used to indicate that the fan is active as required by a timing function.
+* 1101 - Engine brake: Used to indicate that the fan is active as required to assist engine braking.
+* 1110 - Other
+* 1111 - Not available
+
+**Fan Speed** (0-8031.875 RPM):
+
+The speed of the fan associated with engine coolant system.
+
+**Hydraulic Fan Motor Pressure** (0-32127.5 kPa):
+
+The hydraulic pressure used to drive the fan system, sensed before the hydraulic fan motor.
+
+**Fan Drive Bypass Command Status** (0-100%):
+
+Status of the Fan Drive Bypass Command as being commanded by the ECU.  The fan drive bypass diverts pump pressure away from the hydraulic motor to maintain the fan drive pressure.  0% is defined as no bypass (i.e. diverting no fan drive pressure) and 100% is defined as full bypass (i.e. diverting the maximum fan drive pressure) from the fan motor.
+
 ### EBC2
+
+**Front Axle Speed** (0-250.996 km/h):
+
+The average speed of the two front wheels.
+
+**Relative Speed; Front Axle, Left Wheel** (-7.8125 to 7.8125 km/h):
+
+The speed of the front axle, left wheel relative to the front axle speed, SPN 904.
+
+**Relative Speed; Front Axle, Right Wheel** (-7.8125 to 7.8125 km/h):
+
+The speed of the front axle, right wheel relative to the front axle speed, SPN 904.
+
+**Relative Speed; Rear Axle #1, Left Wheel** (-7.8125 to 7.8125 km/h):
+
+The speed of the rear axle \#1, left wheel relative to the front axle speed, SPN 904.
+
+**Relative Speed; Rear Axle #1, Right Wheel** (-7.8125 to 7.8125 km/h):
+
+The speed of the rear axle \#1, right wheel relative to the front axle speed, SPN 904.
+
+**Relative Speed; Rear Axle #2, Left Wheel** (-7.8125 to 7.8125 km/h):
+
+The speed of the rear axle \#2, left wheel relative to the front axle speed, SPN 904.
+
+**Relative Speed; Rear Axle #2, Right Wheel** (-7.8125 to 7.8125 km/h):
+
+The speed of the rear axle \#2, right wheel relative to the front axle speed, SPN 904.
 
 ### HRVD
 
