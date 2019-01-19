@@ -10,7 +10,7 @@ J1939 is blank.
 # Description of J1939 Messages
 **Add figure** sample j1939 message. All generic messages come in the form presented here, with the PDU format and PDU specific components dictating the type of message provided, and the trailing bytes depicting the content of the message.
 
-* **timestamp**: A timestamp object with attributes for the hour, minute, second, and millisecond. This may be used 
+* **timestamp**: A timestamp object with attributes for the hour, minute, second, and millisecond. This may be used
 * **priority**:
 * **pdu\_format**:
 * **pdu\_specific**:
@@ -32,7 +32,7 @@ Individual interpreters are access through the PGN value that is unique to each 
 ```c++
 #include "jbus/j1939_utils.h"  // TSC1
 
-j1939_pdu_typ *pdu;  // a PDU message that has been identified to be TSC1 type 
+j1939_pdu_typ *pdu;  // a PDU message that has been identified to be TSC1 type
 void *interpreted_message = interpreters[TSC1]->convert(pdu)
 ```
 
@@ -43,7 +43,7 @@ In order to process J1939-formatted messages provided into their message specifi
 * **convert** (*j1939\_pdu\_typ\** $\to$ *void\**): This is the main method. It takes a PDU message, converts the data into its message specific format as dictated by the J1939/71 standard, and places the data in an object designed for that message. The message-specific associated with all interpreters can be found in \texttt{src/jbus/j1939\_struct.h}. For example, if the message is of type TURBO (or turbocharger), the object consists of attributes for the turbocharger speed and lube oil temperature. A pointer to the newly generated object is then returned by this methods for later used.
 * **publish** (*void\** $\to$ *NULL*)}: Publishes the message derived from the convert method above to the pub/sub server under the same name as the message (e.g. TSC1).
 * **import**: (blank). This is mainly for post-processing purposes and in order to convert strings of data printed data back into their structured format. For example, this is used to parse the string of PDU messages depicted in Fig. **blank** into a *j1939\_pdu\_typ* object.
-* **print**: This is used mostly for debugging purposes and to collect information from the trucks in real-time 
+* **print**: This is used mostly for debugging purposes and to collect information from the trucks in real-time
 
 Algorithm~\ref{alg:j1939_process} describes the procedure through which a PDU message is converted to its message specific format. Before execution, a map of interpreters is constructed to match each interpreter with its PGN value. During execution, the task first checks the pub/sub server for new PDU-formatted messaged. If a new message is received, the PGN value of the message is computed from the PDU format and PDU specific values and used to determine which J1939 interpreter should be used to correctly process the message. The interpreter's \texttt{covert} method is used to convert the PDU-formatted message to its message specific format, and finally the converted message is published to the pub/sub server for use my other methods.
 
@@ -52,27 +52,85 @@ Algorithm~\ref{alg:j1939_process} describes the procedure through which a PDU me
 # Interpretable J1939 Messages
 Only a subset of the J1939 message are available within the truck-code framework. These messages are:
 
-| Message type | Description                                                                                  |
-| ------------ | -------------------------------------------------------------------------------------------- |
-| TSC1         | The override control mode defines which sort of command is used:                             |
-|              | 00 Override disabled - Disable any existing control commanded by the source of this command. |
+| Message type  | Parameter Group Number* | Description                                                   |
+| ------------- | ----------------------- | ------------------------------------------------------------- |
+| [TSC1](#tsc1) | (0, 0)                  | Torque/Speed Control doc. in J1939-71, p149                   |
+| ERC1          | (240, 0)                | Electronic Retarder Controller #1 doc. in J1939-71, p150      |
+| EBC1          | (240, 1)                | Electronic Brake Controller #1 doc. in J1939-71, p151         |
+| ETC1          | (240, 2)                | Electronic Transmission Controller #1 doc. in J1939-71, p151  |
+| EEC2          | (240, 3)                | Electronic Engine Controller #2 doc. in J1939-71, p152        |
+| EEC1          | (240, 4)                | Electronic Engine Controller #1 doc. in J1939-71, p152        |
+| ETC2          | (240, 5)                | Electronic Transmission Controller #2 doc. in J1939-71, p152  |
+| GFI2          | (254, 129)              | Gaseous Fuel Information 2, J1939-71, sec 5.3.123             |
+| EI            | (254, 146)              | Engine Information, J1939-71, sec 5.3.105                     |
+| FD            | (254, 189)              | Fan Drive doc. in J1939-71, sec. 5.3.58                       |
+| EBC2          | (254, 191)              | Electronic Brake Controller #2 doc. in J1939-71, p170         |
+| HRVD          | (254, 193)              | High Resolution Vehicle Distance doc. in J1939-71, p170       |
+| TURBO         | (254, 221)              | Turbocharger doc. in J1939-71, p153                           |
+| EEC3          | (254, 223)              | Electronic Engine Controller #3 doc. in J1939-71, p154        |
+| VD            | (254, 224)              | Vehicle Distance doc. in J1939-71, p154                       |
+| RCFG          | (254, 225)              | Retarder Configuration doc. in J1939-71, p155                 |
+| ECFG          | (254, 227)              | Engine Configuration doc. in J1939-71, p156                   |
+| ETEMP         | (254, 238)              | Engine Temperature doc. in J1939-71, p160                     |
+| PTO           | (254, 240)              | Power Takeoff Information doc. in J1939-71, p161              |
+| CCVS          | (254, 241)              | Cruise Control/Vehicle Speed doc. in J1939-71, p162           |
+| LFE           | (254, 242)              | Fuel Economy doc. in J1939-71, p162                           |
+| AMBC          | (254, 245)              | Ambient Conditions doc. in J1939-71, p163                     |
+| IEC           | (254, 246)              | Inlet/Exhaust Conditions doc. in J1939-71, p164               |
+| VEP           | (254, 247)              | Vehicle Electrical Power doc. in J1939-71, p164               |
+| TF            | (254, 248)              | Transmission Fluids doc. in J1939-71, p164                    |
+| RF            | (254, 251)              | Retarder Fluids doc. in J1939-71, p164                        |
 
-01 Speed control - Govern speed to the included “desired speed” value.
-10 Torque control - Control torque to the included “desired torque” value.
-11 Speed/torque limit control - Limit speed and/or torque based on the included limit values.  The speed limit governor is a droop governor where the speed limit value defines the speed at the maximum torque available during this operation.
+\*: Parameter group number (PGN) values are expressed in terms of (PDU format, PSU specific).
 
-If a device wants to know whether it has access to the engine, there are several possibilities:
+### TSC1
 
-a. Comparing its command with the actual engine broadcasts.
-b. Looking at command modes from other devices.
-c. Looking to the engine and retarder torque mode.
+### ERC1
 
-Remarks:
+### EBC1
 
-a. The realization of a torque limit (minimum selection) is possible by setting the speed limit to a high value (0xFAFF).
-b. The realization of a speed limit (minimum selection) is possible by setting the torque limit to a high value (0xFA).
-c. Limiting the retarder torque means to limit the magnitude of the torque request.  As the brake torque is represented by negative torque values, the limitation must be done by a maximum selection of the requested torque and the retarder internal torque signals.
-d. For torque increasing functions, time limits for the torque or speed value (command) and the direct modes are desirable.
+### ETC1
 
-e. The selection of which device has control of the engine's speed or torque depends on the override mode priority (see SPN 897) with the highest priority device gaining control.  In the case of two devices with identical priority, the engine responds to speed/torque control commands over speed/torque limit commands and will act on the speed or torque commands on a first come, first served basis.  The torque limit will be a “lowest wins” selection (e.g., if one device commands 60% limit and another 80% limit, then the engine will limit torque to 60%).  Figure SPN695_A provides a flowchart of the torque/speed control priority selection logic.       |
-| EEC1         | blank       |
+### EEC2
+
+### EEC1
+
+### ETC2
+
+### GFI2
+
+### EI
+
+### FD
+
+### EBC2
+
+### HRVD
+
+### TURBO
+
+### EEC3
+
+### VD
+
+### RCFG
+
+### ECFG
+
+### ETEMP
+
+### PTO
+
+### CCVS
+
+### LFE
+
+### AMBC
+
+### IEC
+
+### VEP
+
+### TF
+
+### RF
