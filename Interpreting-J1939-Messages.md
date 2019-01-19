@@ -688,30 +688,835 @@ The speed of the rear axle \#2, right wheel relative to the front axle speed, SP
 
 ### HRVD
 
+**High Resolution Total Vehicle Distance** (0-21,055,406 km):
+
+Accumulated distance traveled by the vehicle during its operation.
+
+**High Resolution Trip Distance** (0-21,055,406 km):
+
+Distance traveled during all or part of a journey.
+
 ### TURBO
+
+**Engine Turbocharger Lube Oil Pressure 1** (0-1000 kPa):
+
+Gage pressure of oil in turbocharger lubrication system.
+
+**Engine Turbocharger 1 Speed** (0-257,020 RPM):
+
+Rotational velocity of rotor in the turbocharger.
+
+**Engine Turbocharger Oil Level Switch** (0-3):
+
+Switch signal which indicates the presence of oil at the turbocharger
+* 00 - no oil present at turbocharger
+* 01 - oil present at turbocharger
+* 10 - error
+* 11 - Not available
 
 ### EEC3
 
+**Nominal Friction - Percent Torque** (-125 to 125%):
+
+The calculated torque that indicates the amount of torque required by the basic engine itself added by the loss torque of accessories.  It contains the frictional and thermodynamic loss of the engine itself, and the losses of fuel, oil and cooling pumps.  The data is transmitted in indicated torque as a percent of reference engine torque (see the engine configuration message, PGN 65251).
+
+The realization can be done by a map dependent on engine speed and engine temperature and an offset value for additional loss torques.
+
+See SPN 2978 for an indicator that describes the possible inclusion of engine parasitic losses such as cooling fan, etc. in this parameter value.
+
+**Engine's Desired Operating Speed** (0-8,031.875 RPM):
+
+An indication by the engine of the optimal operating speed of the engine for the current existing conditions.  These conditions may include the torque generated to accommodate powertrain demands from the operator (via the accelerator pedal), cruise control, road speed limit governors, or ASR.  Dynamic commands from functions such as smoke control or shift control are excluded from this calculation.
+
+**Engine's Desired Operating Speed Asymmetry Adjustment** (0-250):
+
+This byte is utilized in transmission gear selection routines and indicates the engine's preference of lower versus higher engine speeds should its desired speed not be achievable.  This is a scaled ratio such that 125 represents an equal preference for a speed lower or higher that the engine's indicated desired speed.  The higher the asymmetry adjustment value is above 125, the more the engine prefers to be operated at or above its indicated desired speed.  Conversely, the lower the asymmetry adjustment value is below 125, the more the engine prefers to operate at or below its indicated desired speed.  Typically, the engine's asymmetry adjustment will be predicated on fuel consumption considerations, and under these conditions, the method for computing the asymmetry adjustment is indicated in Figure SPN519_A. The engine may include other factors into its asymmetry adjustment calculation such as temperatures, pressures, and other operating parameters.
+
+**Estimated Engine Parasitic Losses - Percent Torque** (-125 to 125%):
+
+The calculated torque that indicates the estimated amount of torque loss due to engine parasitics, such as cooling fan, air compressor, air conditioning, etc. It is expressed as a percent of Engine Reference Torque.
+
+When the data value of this parameter is equal to FB it means that all parasitic losses calculated by the engine are included in the Engine's Nominal Friction Percent Torque (SPN 514).
+
+**Aftertreatment 1 Exhaust Gas Mass Flow** (0-12851 kg/h per bit):
+
+Measured/calculated exhaust gas mass upstream of the aftertreatment system in exhaust bank 1 and 2.
+
+**Aftertreatment 1 Intake Dew Point** (0-3):
+
+Indicates that the temperature on the intake side of the aftertreatment system has exceeded the dew point, as estimated by the ECM in exhaust bank 1.
+* 00 - Not exceeded the dew point
+* 01 - Exceeded the dew point
+* 10 - Error
+* 11 - Not available
+
+**Aftertreatment 1 Exhaust Dew Point** (0-3):
+
+Indicates that the temperature on the exhaust side of the aftertreatment has exceeded the dew point, as estimated by the ECM in exhaust bank 1.
+* 00 - Not exceeded the dew point
+* 01 - Exceeded the dew point
+* 10 - Error
+* 11 - Not available
+
+**Aftertreatment 2 Intake Dew Point** (0-3):
+
+Indicates that the temperature on the intake side of the aftertreatment system has exceeded the dew point, as estimated by the ECM in exhaust bank 2.
+* 00 - Not exceeded the dew point
+* 01 - Exceeded the dew point
+* 10 - Error
+* 11 - Not available
+
+**Aftertreatment 2 Exhaust Dew Point** (0-3):
+
+Indicates that the temperature on the exhaust side of the aftertreatment has exceeded the dew point, as estimated by the ECM in exhaust bank 2.
+* 00 - Not exceeded the dew point
+* 01 - Exceeded the dew point
+* 10 - Error
+* 11 - Not available
+
 ### VD
+
+**Trip Distance** (0 to 526,385,151.9 km):
+
+Distance traveled during all or part of a journey.
+
+**Total Vehicle Distance** (0 to 526,385,151.9 km):
+
+Accumulated distance traveled by vehicle during its operation.
 
 ### RCFG
 
+**Retarder Type** (0-15):
+
+A vehicle retarder is a supplementary device to the wheel brakes for the driver to better control the vehicle. The wheel brakes used in the vehicle are not designed for continuous retarding operation. In a prolonged period of braking, the brakes can be thermally over-stressed, causing the braking effect to be reduced or even lead to complete braking system failure. The vehicle retarder is designed for continuous operation for braking during downhill operation and is also used for braking the vehicle to comply with speed limits and traffic conditions.
+
+This parameter provides some indication of the retarder dynamics. It is used in the retarder configuration message. The data type of this parameter is measured.
+* 0000 - Electric/Magnetic
+* 0001 - Hydraulic
+* 0010 - Cooled Friction
+* 0011 - Compression Release (Engine retarder)
+* 0100 - Exhaust
+* 0101-1101 -  Not defined
+* 1110 - Other
+* 1111 - Not available
+
+**Retarder Location** (0-15):
+
+This parameter defines whether the “torque/speed curve” defined by the retarder configuration message (PGN 65249) is dependent on engine rpm, output shaft rpm, or other parameter. The data type of this parameter is measured.
+* 0000 - (Primary) Engine Compression Release Brake (Engine rpm)
+* 0001 - (Primary) Engine Exhaust Brake (Exhaust pressure)
+* 0010 - (Primary) Transmission Input (Engine rpm)
+* 0011 - (Secondary) Transmission Output (Output Shaft rpm)
+* 0100 - (Secondary) Driveline (Output Shaft rpm)
+* 0101 - Trailer (Vehicle speed)
+* 0110-1101 - Not defined
+* 1110 - Other
+* 1111 - Not availables
+
+**Retarder Control Method (Retarder Configuration)** (0-250 steps):
+
+This parameter identifies the number of steps used by the retarder.
+
+**Retarder Speed At Idle, Point 1 (Retarder Configuration)** (0-8,031.875 RPM):
+
+Please reference PGN 65249.
+
+**Percent Torque At Idle, Point 1 (Retarder Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available retarder torque which can be provided by the retarder at idle speed. The data is transmitted in indicated torque as a percent of the reference retarder torque.
+
+**Maximum Retarder Speed, Point 2 (Retarder Configuration)** (0-8,031.875 RPM):
+
+Maximum speed of retarder (Please reference PGN 65249).
+
+**Percent Torque At Maximum Speed, Point 2 (Retarder Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available retarder torque which can be provided by the retarder at its maximum speed. Please reference PGN 65249. The data is transmitted in indicated torque as a percent of the reference retarder torque.
+
+**Retarder Speed At Point 3 (Retarder Configuration)** (0-8,031.875 RPM):
+
+Retarder speed of point 3 of the engine retarder torque map. Please reference PGN 65249.
+
+**Percent Torque At Point 3 (Retarder Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available retarder torque which can be provided by the retarder at points 3 and 4 of the retarder torque map. Please reference PGN 65249. The data is transmitted in indicated torque as a percent of the reference retarder torque.
+
+**Retarder Speed At Point 4 (Retarder Configuration)** (0-8,031.875 RPM):
+
+Retarder speed of point 4 of the engine retarder torque map.  Please reference PGN 65249.
+
+**Percent Torque At Point 4 (Retarder Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available retarder torque which can be provided by the retarder at points 3 and 4 of the retarder torque map. Please reference PGN 65249. The data is transmitted in indicated torque as a percent of the reference retarder torque.
+
+**Retarder Speed At Peak Torque, Point 5 (Retarder Configuration)** (0-8,031.875 RPM):
+
+Please reference PGN 65249.
+
+**Reference Retarder Torque (Retarder Configuration)** (0-64,255 Nm):
+
+This parameter is the 100% reference value for all defined indicated retarder torque parameters. It is only defined once and doesn't change if a different retarder torque map becomes valid.
+
+**Percent Torque At Peak Torque, Point 5 (Retarder Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available retarder torque which can be provided by the retarder at point 5 of the retarder torque map. Please reference PGN 65249. The data is transmitted in indicated torque as a percent of the reference retarder torque.
+
 ### ECFG
+
+**Engine Speed At Idle, Point 1 (Engine Configuration)** (0-8,031.875 RPM):
+
+Stationary low idle speed of engine which includes influences due to engine temperature (after power up) and other stationary changes (calibration offsets, sensor failures, etc). This parameter is point 1 of the engine configuration map (see PGN 65251).
+
+**Engine Percent Torque At Idle, Point 1 (Engine Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available engine torque which can be provided by the engine at idle speed. This parameter may be influenced by engine temperature (after power up) and other stationary changes (calibration offsets, sensor failures, etc.) See also SPN 188. The data is transmitted in indicated torque as a percent of the reference engine torque.
+
+**Engine Speed At Point 2 (Engine Configuration)** (0-8,031.875 RPM):
+
+Engine speed of point 2 of the engine torque map (see PGN 65251 and supporting document). In engine configuration mode 1 and 3, point 2 is defined as the kick-in point from which torque is reduced to zero.  In mode 2 (see Table PGN65251_A), there are no special requirements for the definition of this point.
+
+**Engine Percent Torque At Point 2 (Engine Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available engine torque which can be provided by the engine at point 2 of the engine map (see PGN 65251 and supporting documents). In engine configuration mode 1 and 3 (see Table PGN65251_A see PGN 65251), point 2 is defined as the kick-in point from which torque is reduced to zero. In mode 2, there are no special requirements for the definition of this point. The data is transmitted in indicated torque as a percent of the reference engine torque.
+
+**Engine Speed At Point 3 (Engine Configuration)** (0-8,031.875 RPM):
+
+Engine speed of point 3, 4, and 5 of the engine torque map (see PGN 65251 and supporting document). It is recommended that one of these points indicate the peak torque point for the current engine torque map. Points 3, 4, and 5 are optional and lie between idle and point 2.
+
+**Engine Percent Torque At Point 3 (Engine Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available engine torque which can be provided by the engine at point 3, 4, and 5 of the engine map (see PGN 65251 and supporting documents).. It is required that one of these points indicate the peak torque point for the current engine torque map. Points 3, 4, and 5 lie between idle and point 2. The data is transmitted in indicated torque as a percent of the reference engine torque.
+
+**Engine Speed At Point 4 (Engine Configuration)** (0-8,031.875 RPM):
+
+Engine speed of point 3, 4, and 5 of the engine torque map (see PGN 65251 and supporting document).  It is recommended that one of these points indicate the peak torque point for the current engine torque map.  Points 3, 4, and 5 are optional and lie between idle and point 2.
+
+**Engine Percent Torque At Point 4 (Engine Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available engine torque which can be provided by the engine at point 3, 4, and 5 of the engine map (see PGN 65251 and supporting documents). It is required that one of these points indicate the peak torque point for the current engine torque map. Points 3, 4, and 5 lie between idle and point 2. The data is transmitted in indicated torque as a percent of the reference engine torque.
+
+**Engine Speed At Point 5 (Engine Configuration)** (0-8,031.875 RPM):
+
+Engine speed of point 3, 4, and 5 of the engine torque map (see PGN 65251 and supporting document). It is recommended that one of these points indicate the peak torque point for the current engine torque map. Points 3, 4, and 5 are optional and lie between idle and point 2.
+
+**Engine Percent Torque At Point 5 (Engine Configuration)** (-125 to 125%):
+
+The torque limit that indicates the available engine torque which can be provided by the engine at point 3, 4, and 5 of the engine map (see PGN 65251 and supporting documents). It is required that one of these points indicate the peak torque point for the current engine torque map. Points 3, 4, and 5 lie between idle and point 2. The data is transmitted in indicated torque as a percent of the reference engine torque.
+
+**Engine Speed At High Idle, Point 6 (Engine Configuration)** (0-8,031.875 RPM):
+
+Engine speed of high idle (point 6) of the engine torque map (see PGN 65251 and supporting document). In engine configuration mode 3 (see Figure PGN65251_C), point 6 is not defined by the engine torque map but by the governor characteristic and the zero torque line.
+
+**Engine Gain (Kp) Of The Endspeed Governor (Engine Configuration)** (0-50.2 %/RPM):
+
+The endspeed governor is defined as a linear line with the following equations (Capital letters mean physical values, small letters mean normalized values).
+
+**Engine Reference Torque (Engine Configuration)** (0-64,255 Nm):
+
+This parameter is the 100% reference value for all defined indicated engine torque parameters. It is only defined once and doesn't change if a different engine torque map becomes valid.
+
+**Engine Maximum Momentary Override Speed, Point 7 (Engine Configuration)** (0-8,031.875 RPM):
+
+The maximum engine speed above high idle allowed by the engine control during a momentary high idle override.  This duration of the override is limited by the maximum momentary override time limit, SPN 534.
+
+**Engine Maximum Momentary Override Time Limit (Engine Configuration)** (0-25 s):
+
+The maximum time limit allowed to override the engine's high idle speed.
+
+**Engine Requested Speed Control Range Lower Limit (Engine Configuration)** (0-2500 RPM):
+
+The minimum engine speed that the engine will allow when operating in a speed control/limit mode.
+
+**Engine Requested Speed Control Range Upper Limit (Engine Configuration)** (0-2500 RPM):
+
+The maximum engine speed regardless of load that the engine will allow when operating in a speed control/limit mode, excluding any maximum momentary engine override speed, if supported.
+
+**Engine Requested Torque Control Range Lower Limit (Engine Configuration)** (-125 to 125%):
+
+The minimum engine torque that the engine will allow when operating in a torque control/limit mode.
+
+**Engine Requested Torque Control Range Upper Limit (Engine Configuration)** (-125 to 125%):
+
+The maximum engine torque that the engine will allow when operating in a torque control/limit mode.
+
+**Engine Extended Range Requested Speed Control Range Upper Limit (Engine configuration)** (0-8,031.875 RPM):
+
+The maximum engine speed regardless of load that the engine will allow when operating in a speed control/limit mode, excluding any maximum momentary engine override speed, if supported.  
+
+When the limit is higher than 2500 RPM the 'Requested Speed Control Range Upper Limit (Engine Configuration)' parameter (see SPN 536) will be transmitted with a value of 2500 RPM.
+
+**Engine Moment of Inertia** (0-257.02 kg-m^2):
+
+Moment of inertia for the engine, including items driven full-time by the engine such as fuel, oil and cooling pumps. The inertia from the following items are not included: flywheel, alternator, compressor, fan, and other engine-driven accessories.
+
+**Engine Default Torque Limit** (0-64,255 Nm):
+
+Companion parameter to Transmission Torque Limit (SPN 1845).  This “echo” parameter provides confirmation to the transmission that the engine has received and will invoke the requested Transmission Torque Limit in the event that J1939 communication is lost between the two devices.
+
+**Support Variable Rate TSC1 Message** (0-255):
+
+This parameter indicates which TSC1 transmission rates are supported by the engine ECU in addition to the required 10ms transmission rate for temporary powertrain control purposes.
+
+| Bit Position | Transmission Rate                        |
+| ------------ | ---------------------------------------- |
+| 1            | 1000 ms transmission rate                |
+| 2            | 750 ms transmission rate                 |
+| 3            | 500 ms transmission rate                 |
+| 4            | 250 ms transmission rate                 |
+| 5            | 100 ms transmission rate                 |
+| 6            | 50 ms transmission rate                  |
+| 7            | 20 ms transmission rate                  |
+| 8            | Reserved for SAE assignment (set to one) |
+
+Where 0 = Transmission Rate Supported by Engine and 1 = Transmission Rate Not supported by Engine
+
+*Note*:  FF for this byte implies that the engine only supports standard temporary power train control (e.g. 10 ms)
+
+**Support TSC1 Control Purpose Group 1** (0-255):
+
+This parameter indicates which TSC1 control purposes are supported in group 1 of 4. One bit is used to convey the support of each Control Purpose. A value of 0 equals supported and a value of 1 equals not supported. This bit logic is used to allow the default to FF to be backward compatible.
+
+This group of 4 parameters (SPNs 3345, 3346, 3347, and 3348) indicates which TSC1 Control Purposes are supported by the engine ECU in addition to the Temporary Powertrain Control Purpose (which is denoted as control purpose P32). All ones in the Group 1 through 4 parameters indicates the engine only supports Temporary Powertrain Control.
+
+| Bit Position | Control Purpose Value | Control Purpose Description          |
+| ------------ | --------------------- | ------------------------------------ |
+| 1            | P1                    | Accelerator Pedal/Operator Selection |
+| 2            | P2                    | Cruise Control                       |
+| 3            | P3                    | PTO Governor                         |
+| 4            | P4                    | Road Speed Governor                  |
+| 5            | P5                    | Reserved for assignment by SAE       |
+| 6            | P6                    | Reserved for assignment by SAE       |
+| 7            | P7                    | Reserved for assignment by SAE       |
+| 8            | P8                    | Reserved for assignment by SAE       |
+
+Where 0 = Control Purpose is supported and 1 = Control Purpose is not supported
+
+**Support TSC1 Control Purpose Group 2** (0-255):
+
+This parameter indicates which TSC1 control purposes are supported in group 2 of 4. One bit is used to convey the support of each Control Purpose. A value of 0 equals supported and a value of 1 equals not supported. This bit logic is used to allow the default to FF to be backward compatible.
+
+This group of 4 parameters (SPNs 3345, 3346, 3347, and 3348) indicates which TSC1 Control Purposes are supported by the engine ECU in addition to the Temporary Powertrain Control Purpose (which is denoted as control purpose P32). All ones in the Group 1 through 4 parameters indicates the engine only supports Temporary Powertrain Control.
+
+| Bit Position | Control Purpose Value | Control Purpose Description    |
+| ------------ | --------------------- | ------------------------------ |
+| 1            | P9                    | Reserved for assignment by SAE |
+| 2            | P10                   | Reserved for assignment by SAE |
+| 3            | P11                   | Reserved for assignment by SAE |
+| 4            | P12                   | Reserved for assignment by SAE |
+| 5            | P13                   | Reserved for assignment by SAE |
+| 6            | P14                   | Reserved for assignment by SAE |
+| 7            | P15                   | Reserved for assignment by SAE |
+| 8            | P16                   | Reserved for assignment by SAE |
+
+Where 0 = Control Purpose is supported and 1 = Control Purpose is not supported
+
+**Support TSC1 Control Purpose Group 3** (0-255):
+
+This parameter indicates which TSC1 control purposes are supported in group 3 of 4. One bit is used to convey the support of each Control Purpose. A value of 0 equals supported and a value of 1 equals not supported. This bit logic is used to allow the default to FF to be backward compatible.
+
+This group of 4 parameters (SPNs 3345, 3346, 3347, and 3348) indicates which TSC1 Control Purposes are supported by the engine ECU in addition to the Temporary Powertrain Control Purpose (which is denoted as control purpose P32). All ones in the Group 1 through 4 parameters indicates the engine only supports Temporary Powertrain Control.
+
+| Bit Position | Control Purpose Value | Control Purpose Description    |
+| ------------ | --------------------- | ------------------------------ |
+| 1            | P17                   | Reserved for assignment by SAE |
+| 2            | P18                   | Reserved for assignment by SAE |
+| 3            | P19                   | Reserved for assignment by SAE |
+| 4            | P20                   | Reserved for assignment by SAE |
+| 5            | P21                   | Reserved for assignment by SAE |
+| 6            | P22                   | Reserved for assignment by SAE |
+| 7            | P23                   | Reserved for assignment by SAE |
+| 8            | P24                   | Reserved for assignment by SAE |
+
+Where 0 = Control Purpose is supported and 1 = Control Purpose is not supported
+
+**Support TSC1 Control Purpose Group 4** (0-255):
+
+This parameter indicates which TSC1 control purposes are supported in group 4 of 4. One bit is used to convey the support of each Control Purpose. A value of 0 equals supported and a value of 1 equals not supported. This bit logic is used to allow the default to FF to be backward compatible.
+
+This group of 4 parameters (SPNs 3345, 3346, 3347, and 3348) indicates which TSC1 Control Purposes are supported by the engine ECU in addition to the Temporary Powertrain Control Purpose (which is denoted as control purpose P32). All ones in the Group 1 through 4 parameters indicates the engine only supports Temporary Powertrain Control.
+
+| Bit Position | Control Purpose Value | Control Purpose Description              |
+| ------------ | --------------------- | ---------------------------------------- |
+| 1            | P25                   | Reserved for assignment by SAE           |
+| 2            | P26                   | Reserved for assignment by SAE           |
+| 3            | P27                   | Reserved for assignment by SAE           |
+| 4            | P28                   | Reserved for assignment by SAE           |
+| 5            | P29                   | Reserved for assignment by SAE           |
+| 6            | P30                   | Reserved for assignment by SAE           |
+| 7            | P31                   | Reserved for assignment by SAE           |
+| 8            | See Note              | Not assignable, must always be set to 1. |
+
+Where 0 = Control Purpose is supported and 1 = Control Purpose is not supported
+
+*Note*: P32 is always supported and is Temporary Power Train Control (the original use of the TSC1 Command).
+The engine configuration will not indicate separate support of Temporary Power Train Control mode.
 
 ### ETEMP
 
+**Engine Coolant Temperature** (-40 to 210 deg C):
+
+Temperature of liquid found in engine cooling system.
+
+**Engine Fuel Temperature 1** (-40 to 210 deg C):
+
+Temperature of fuel (or gas) passing through the first fuel control system.  See SPN 3468 for the second control system
+
+**Engine Oil Temperature 1** (-273 to 1735 deg C):
+
+Temperature of the engine lubricant.
+
+**Engine Turbocharger Oil Temperature** (-273 to 1735 deg C):
+
+Temperature of the turbocharger lubricant.
+
+**Engine Intercooler Temperature** (-40 to 210 deg C):
+
+Temperature of liquid found in the intercooler located after the turbocharger.
+
+**Engine Intercooler Thermostat Opening** (0-100%):
+
+The current position of the thermostat used to regulate the temperature of the engine intercooler.  A value of 0% represents the thermostat being completely closed and 100% represents the thermostat being completely open.
+
 ### PTO
+
+**Power Takeoff Oil Temperature** (-40 to 210 deg C):
+
+Temperature of lubricant in device used to transmit engine power to auxiliary equipment.
+
+**Power Takeoff Speed** (0-8031.875 RPM):
+
+Rotational velocity of device used to transmit engine power to auxiliary equipment.
+
+**Power Takeoff Set Speed** (0-8031.875 RPM):
+
+Rotational velocity selected by operator for device used to transmit engine power to auxiliary equipment.
+
+**Engine PTO Governor Enable Switch** (0-3):
+
+Switch signal which indicates that the PTO governor toggle switch is in the enabled (ON) position and therefore it is possible to manage the PTO control function.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine Remote PTO Governor Preprogrammed Speed Control Switch** (0-3):
+
+Switch signal which indicates that the remote PTO governor  toggle switch is in the enabled (ON) position.  If the toggle switch is enabled and other conditions are satisfied then the remote PTO governor feature is activated and the PTO governor will control at the preprogrammed speed.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine Remote PTO Governor Variable Speed Control Switch** (0-3):
+
+Switch signal which indicates that the remote PTO governor toggle switch is in the enabled (ON) position.  If the toggle switch is enabled and other conditions are satisfied then the remote PTO governor feature is activated and the PTO governor will control at a variable speed.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine PTO Governor Set Switch** (0-3):
+
+Switch signal of the PTO control activator which indicates that the activator is in the position to "set" the engine PTO governor set speed.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine PTO Governor Coast/Decelerate Switch** (0-3):
+
+Switch signal of the PTO control activator which indicates that the activator is in the position to "coast/decelerate" the PTO governor set speed.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine PTO Governor Resume Switch** (0-3):
+
+Switch signal of the PTO control activator which indicates that the activator is in the position to "resume" a previously established PTO governor set speed.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine PTO Governor Accelerate Switch** (0-3):
+
+Switch signal of the PTO control activator which indicates that the activator is in the position to "accelerate" the PTO governor set speed.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Operator Engine PTO Governor Memory Select Switch** (0-3):
+
+Measured state of the operator’s engine PTO governor memory select switch. This switch selects which of the two available memory locations is to be used to store the dynamically assigned value. This speed will be set using the PTO governor set switch and modified using the PTO governor accelerate and coast/decelerate switches.
+* 00 - PTO set speed memory 1 selected
+* 01 - PTO set speed memory 2 selected
+* 10 - error
+* 11 - not available
+
+**Remote PTO Governor Preprogrammed Speed Control Switch #2** (0-3):
+
+Switch signal which indicates that the remote PTO governor toggle switch #2 is in the enabled (ON) position. If the toggle switch is enabled and other conditions are satisfied then the remote PTO governor control feature is activated and the PTO governor will control at the preprogrammed speed #2.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not Available
+
+*Note*:  This switch is different than the 1-8 Preprogrammed Set Speeds because this is a physical switch input, not a user programmable set speed (although the associated PTO set speed for this toggle switch is user defined).
+
+**Auxiliary Input Ignore Switch** (0-3):
+
+Switch signal which overrides other switch input's ability to disable an engine's operating condition.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not Available
+
+This switch input can be used to prevent the PTO from disengaging if another switch input's state changes.  For example, if the PTO is normally disengaged when the clutch is depressed, then this switch would allow the user to use PTO while depressing the clutch.
 
 ### CCVS
 
+**Two Speed Axle Switch** (0-3):
+
+Switch signal which indicates the current axle range.
+* 00 - Low speed range
+* 01 - High speed range
+* 10 - Error
+* 11 - Not available
+
+**Parking Brake Switch** (0-3):
+
+Switch signal which indicates when the parking brake is set. In general the switch actuated by the operator's park brake control, whether a pedal, lever or other control mechanism.  (See also SPN 619)
+* 00 - Parking brake not set
+* 01 - Parking brake set
+* 10 - Error
+* 11 - Not available
+
+**Cruise Control Pause Switch** (0-3):
+
+Switch signal which indicates the position of the Cruise Control Pause Switch used on Remote Cruise Control applications. The Cruise Control Pause Switch signal temporarily disables the Cruise Control function.
+* 00 - Off
+* 01 - On
+* 10 - Error Indicator
+* 11 -Take No Action
+
+**Park Brake Release Inhibit Request** (0-3):
+
+Park Brake Release Inhibit Request signals the desire that an applied park brake remain applied and limit the ability of the vehicle to be moved.  
+* 00 - Park Brake Release Inhibit not requested
+* 01 - Park Brake Release Inhibit requested
+* 10 - SAE reserved
+* 11 - Unavailable
+
+This parameter provides the capability to request the device controlling a parking brake to inhibit its release. This is intended for devices to request the park brake remain applied. Status 00b is provided when conditions recommending the application of the park brake no longer exist for the sender.
+
+**Wheel-Based Vehicle Speed** (0-250.996 km/h):
+
+Speed of the vehicle as calculated from wheel or tailshaft speed.
+
+**Cruise Control Active** (0-3):
+
+Cruise control is switched on. It is not ensured that the engine is controlled by cruise control, as in the case of a large driver's demand the engine is controlled by the driver while cruise control is active (maximum selection of cruise control and driver’s demand). The cruise control is set to 0 if a switch off condition occurs.
+* 00 - Cruise control switched off
+* 01 - Cruise control switched on
+* 10 - Error
+* 11 - Not available
+
+**Cruise Control Enable Switch** (0-3):
+
+Switch signal which indicates that it is possible to manage the cruise control function.
+* 00 - Cruise control disabled
+* 01 - Cruise control enabled
+* 10 - Error
+* 11 - Not available
+
+**Brake Switch** (0-3):
+
+Switch signal which indicates that the driver operated brake foot pedal is being pressed. This brake foot pedal is controlling the vehicles’ service brake (total vehicle braking application, not park brakes). It is necessary for safe drivetrain behavior that the switch activates before the physical braking components are activated (i.e. Disengage the cruise control function prior to the activation of friction brakes).
+* 00 - Brake pedal released
+* 01 - Brake pedal depressed
+* 10 - Error
+* 11 - Not Available
+
+**Clutch Switch** (0-3):
+
+Switch signal which indicates that the clutch pedal is being pressed. It is necessary for a safe drivetrain behavior that the clutch switch is set before the clutch is opened (cruise control function).
+* 00 - Clutch pedal released
+* 01 - Clutch pedal depressed
+* 10 - Error
+* 11 - Not available
+
+**Cruise Control Set Switch** (0-3):
+
+Switch signal of the cruise control activator which indicates that the activator is in the position “set.”
+* 00 - Cruise control activator not in the position “set”
+* 01 - Cruise control activator in position “set”
+* 10 - Error
+* 11 - Not available
+
+**Cruise Control Coast (Decelerate) Switch** (0-3):
+
+Switch signal of the cruise control activator which indicates that the activator is in the position “coast (decelerate).”
+* 00 - Cruise control activator not in the position “coast”
+* 01 - Cruise control activator in position “coast”
+* 10 - Error
+* 11 - Not available
+
+**Cruise Control Resume Switch** (0-3):
+
+Switch signal of the cruise control activator which indicates that the activator is in the position “resume.”
+* 00 - Cruise control activator not in the position “resume”
+* 01 - Cruise control activator in position “resume”
+* 10 - Error
+* 11 - Not available
+
+**Cruise Control Accelerate Switch** (0-3):
+
+Switch signal of the cruise control activator which indicates that the activator is in the position “accelerate.”
+* 00 - Cruise control activator not in the position “accelerate”
+* 01 - Cruise control activator in position “accelerate”
+* 10 - Error
+* 11 - Not available
+
+**Cruise Control Set Speed** (0-250 km/h):
+
+Value of set (chosen) velocity of velocity control system.
+
+**PTO Governor State** (0-31):
+
+This parameter is used to indicate the current state or mode of operation by the power takeoff (PTO) governor.  In lieu of support for PTO Drive Engagement parameters, this parameter may represent the status of a PTO drive.  The broadcasting device must ensure that each achieved state is conveyed in at least one message broadcast before a transition to another state is allowed.
+* 00000 - Off/Disabled: Used to indicate that the PTO governor enable switch is in the off position.
+* 00001 - Hold: Used to indicate that the PTO governor is active and currently maintaining a captured operating speed.
+* 00010 - Remote Hold: Used to indicate that the remote PTO governor is active and the PTO governor is currently maintaining a captured operating speed.
+* 00011 - Standby: Used to indicate that the PTO governor device enable switch is in the ON position and it is possible to manage the PTO governor.
+* 00100 - Remote Standby: Used to indicate that the remote PTO governor device enable switch is in the ON position and it is possible to manage the PTO governor.
+* 00101 - Set: Used to indicate that the PTO governor is establishing current speed as the operating speed (captured value).
+* 00110 - Decelerate/Coast: Used to indicate that the PTO governor is in the process of ramping down, or coasting, from the current operating speed.
+* 00111 - Resume: Used to indicate that the PTO governor is in the process of resuming the operating speed to a previously captured value.
+* 01000 - Accelerate: Used to indicate that the PTO governor is in the process of ramping up the operating speed.
+* 01001 - Accelerator Override: Used to indicate that the PTO governor is active but for the present time the engine is controlled by a large driver's demand.
+* 01010 - Preprogrammed set speed 1: Used to indicate that the PTO device is establishing a first preprogrammed PTO governor set speed (user programmable) as the current operating speed.
+* 01011 - Preprogrammed set speed 2: Used to indicate that the PTO device is establishing a second preprogrammed PTO governor set speed (user programmable) as the current operating speed.
+* 01100 - Preprogrammed set speed 3: Used to indicate that the remote PTO device is establishing a third preprogrammed PTO governor set speed (user programmable) as the current operating speed.
+* 01101 - Preprogrammed set speed 4: Used to indicate that the remote PTO device is establishing a fourth preprogrammed PTO governor set speed (user programmable) as the current operating speed.
+* 01110 - Preprogrammed set speed 5: Used to indicate that the remote PTO device is establishing a fifth preprogrammed PTO governor set speed (user programmable) as the current operating speed.
+* 01111 - Preprogrammed set speed 6: Used to indicate that the remote PTO device is establishing a sixth preprogrammed PTO governor set speed (user programmable) as the current operating speed.
+* 10000 - Preprogrammed set speed 7: Used to indicate that the remote PTO device is establishing a seventh preprogrammed PTO governor set speed (user programmable) as the current operating speed.
+* 10001 - Preprogrammed set speed 8: Used to indicate that the remote PTO device is establishing a eighth preprogrammed PTO governor set speed (user programmable) as the current operating speed.
+* 10010 - PTO set speed memory 1: Used to indicate that PTO set speed memory one set state is active.
+* 10011 - PTO set speed memory 2: Used to indicate that PTO set speed memory two set state is active.
+* 10100-11110 - Not defined
+* 11111 - Not available
+
+**Cruise Control States** (0-7):
+
+This parameter is used to indicate the current state, or mode, of operation by the cruise control device.  This is a status parameter.
+* 000 - Off/Disabled
+* 001 - Hold
+* 010 - Accelerate
+* 011 - Decelerate
+* 100 - Resume
+* 101 - Set
+* 110 - Accelerator Override
+* 111 - Not available
+
+**Engine Idle Increment Switch** (0-3):
+
+Switch signal which indicates the position of the idle increment switch.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine Idle Decrement Switch** (0-3):
+
+Switch signal which indicates the position of the idle decrement switch.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine Test Mode Switch** (0-3):
+
+Switch signal which indicates the position of the engine test mode switch.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
+**Engine Shutdown Override Switch** (0-3):
+
+Switch signal which indicates the position of the engine shutdown override switch. This switch function allows the operator to override an impending engine shutdown.
+* 00 - Off
+* 01 - On
+* 10 - Error
+* 11 - Not available
+
 ### LFE
+
+**Engine Fuel Rate** (0-3,212.75 L/h):
+
+Amount of fuel consumed by engine per unit of time.
+
+**Engine Instantaneous Fuel Economy** (0-125.5 km/L):
+
+Current fuel economy at current vehicle velocity.
+
+**Engine Average Fuel Economy** (0-125.5 km/L):
+
+Average of instantaneous fuel economy for that segment of vehicle operation of interest.
+
+**Engine Throttle Position** (0-100%):
+
+The position of the valve used to regulate the supply of a fluid, usually air or fuel/air mixture, to an engine. 0% represents no supply and 100% is full supply.
+
+**Engine Throttle 2 Position** (0-100%):
+
+The sensed position feedback of the valve, coming from a second electrical actuator for a second throttle plate, used to regulate the supply of a fluid, usually air or fuel//air mixture. 0% represents no supply and 100% is full supply. SPN 51 is used for the first throttle position feedback.
 
 ### AMBC
 
+**Barometric Pressure** (0-125 kPa):
+
+Absolute air pressure of the atmosphere.
+
+**Cab Interior Temperature** (-273 to 1735 deg C):
+
+Temperature of air inside the part of the vehicle that encloses the driver and vehicle operating controls.
+
+**Ambient Air Temperature**(-273 to 1735 deg C):
+
+Temperature of air surrounding vehicle.
+
+**Engine Air Inlet Temperature** (-40 to 210 deg C):
+
+Temperature of air entering vehicle air induction system.
+
+**Road Surface Temperature** (-273 to 1735 deg C):
+
+Indicated temperature of road surface over which vehicle is operating.
+
 ### IEC
+
+**Engine Diesel Particulate Filter Inlet Pressure** (0-125 kPa):
+
+Exhaust back pressure as a result of particle accumulation on filter media placed in the exhaust stream.
+
+**Engine Intake Manifold #1 Pressure** (0-500 kPa):
+
+The gauge pressure measurement of the air intake manifold. If there are multiple air pressure sensors in the intake stream, this is the last one in flow direction before entering the combustion chamber. This should be the pressure used to drive gauges and displays.
+
+**Engine Intake Manifold 1 Temperature** (-40 to 210 deg C):
+
+Temperature of pre-combustion air found in intake manifold of engine air supply system.
+
+**Engine Air Inlet Pressure** (0-500 kPa):
+
+Absolute air pressure at inlet to intake manifold or air box.
+
+**Engine Air Filter 1 Differential Pressure** (0-12.5 kPa):
+
+Change in engine air system pressure, measured across the filter, due to the filter and any accumulation of solid foreign matter on or in the filter.
+
+**Engine Exhaust Gas Temperature** (-273 to 1735 deg C):
+
+Temperature of combustion byproducts leaving the engine.
+
+**Engine Coolant Filter Differential Pressure** (0-125 kPa):
+
+Change in coolant pressure, measured across the filter, due to the filter and any accumulation of solid or semisolid matter on or in the filter.
 
 ### VEP
 
+**Alternator Current** (0-250 A):
+
+Measure of electrical current flow from the alternator. Alternator Current (High Range/Resolution) parameter SPN 1795 has a higher range and resolution of the same parameter.
+
+**Charging System Potential (Voltage)** (0-3212.75 V):
+
+Electrical potential measured at the charging system output. The charging system may be any device charging the batteries. This includes alternators, generators, solid state charger and other charging devices.
+
+**Battery Potential / Power Input 1** (0-3212.75 V):
+
+This parameter measures the first source of battery potential as measured at the input of the ECM/actuator etc. coming from one or more batteries, irrespective of the distance between the component and the battery. This SPN is also used when ECM's are interconnected in a series configuration, where the source of power is coming directly or indirectly from the same battery/batteries.
+
+**Keyswitch Battery Potential** (0-3212.75 V):
+
+Battery potential measured at the input of the electronic control unit supplied through a keyswitch or similar switching device.
+
 ### TF
 
+**Clutch Pressure** (0-4000 kPa):
+
+Gage pressure of oil within a wet clutch.
+
+**Transmission Oil Level** (0-100%):
+
+Ratio of volume of transmission sump oil to recommended volume.
+
+**Transmission Filter Differential Pressure** (0-500 kPa):
+
+Change in transmission fluid pressure, measured after the filter, due to accumulation of solid or semisolid material on or in the filter.
+
+**Transmission Oil Pressure** (0-4000 kPa):
+
+Gage pressure of lubrication fluid in transmission, measured after pump.
+
+**Transmission Oil Temperature** (-273 to 1735 deg C):
+
+Temperature of the transmission lubricant.
+
+**Transmission Oil Level High / Low** (-62.5 to 62.5 L):
+
+Amount of current volume of transmission sump oil compared to recommended volume. Positive values indicate overfill. Zero means the transmission fluid is filled to the recommended level.
+
+**Transmission Oil Level Countdown Timer** (0-15):
+
+Once all vehicle conditions (such as vehicle stopped, etc) are met, some transmissions may require a ‘settling time’ to allow the fluid level to normalize. This parameter indicates how much of the required settling time remains. When time reaches 0, a valid oil level measurement value will be broadcast in SPN 3027 Transmission Oil Level High / Low.
+* 0000 - less than 1 minute
+* 0001 - One minute
+* 0010 - Two minutes
+* 0011 - Three minutes
+* 0100 - Four minutes
+* 0101 - Five minutes
+* 0110 - Six minutes
+* 0111 - Seven minutes
+* 1000 - Eight minutes
+* 1001 - Nine minutes
+* 1010 - Ten minutes
+* 1011 - Eleven minutes
+* 1100 - Twelve minutes
+* 1101 - Thirteen minutes
+* 1110 - Error
+* 1111 - Not Available
+
+**Transmission Oil Level Measurement Status** (0-15):
+
+Indicates if conditions are acceptable to obtain a valid transmission oil level measurement as conveyed in SPN 124 Transmission Oil Level or SPN 3027 Transmission Oil Level High / Low.  If conditions are not acceptable, this parameter conveys to the operator what prevents conditions from being acceptable.  Only one condition can be conveyed in this parameter at any given point in time.  If multiple conditions exist, it is not important which condition is actually broadcast, as the driver must ‘correct’ each and every condition as it is presented before a valid oil level reading can be made.  If multiple conditions exist that prevent a valid reading, the sender should broadcast one of those conditions until it is corrected; then the next condition can be conveyed to the operator, and so on.
+* 0000 - Conditions valid for transmission oil level measurement
+* 0001 - Conditions not valid – Settling timer still counting down
+* 0010 - Conditions not valid – Transmission in gear
+* 0011 - Conditions not valid – Transmission fluid temperature too low
+* 0100 - Conditions not valid – Transmission fluid temperature too high
+* 0101 - Conditions not valid – Vehicle moving; output shaft speed too high
+* 0110 - Conditions not valid – Vehicle not level
+* 0111 - Conditions not valid – Engine speed too low
+* 1000 - Conditions not valid – Engine speed too high
+* 1001 - Conditions not valid – No request for reading
+* 1010 - Not defined
+* 1011 - Not defined
+* 1100 - Not defined
+* 1101 - Conditions not valid - Other
+* 1110 - Error
+* 1111 - Not available
+
 ### RF
+
+**Hydraulic Retarder Pressure** (0-4000 kPa):
+
+Gage pressure of oil in hydraulic retarder system.
+
+**Hydraulic Retarder Oil Temperature** (-40 to 210 deg C):
+
+Temperature of oil found in a hydraulic retarder.
