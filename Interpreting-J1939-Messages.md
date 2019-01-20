@@ -19,7 +19,7 @@ J1939 is blank.
 * **data\_field[]**: list of integer values representing the content bytes of the message (maximum 8 bytes).
 
 # Procedure for Interpreting Messages
-In order to process J1939-formatted messages provided into their message specific format, a series of J1939 interpreter classes are implemented. These classes provide a sequence of common methods that may be used to systematically convert messages from their generic PDU format, described in the previous section, to a more appropriate format as depicted in the J1939/71 standard. Each interpreter contains an implementation of the following three methods:
+In order to convert the collected J1939 messages into a format that is human interpretable, this framework supports the conversion of PDU messages of in the format described in the previous section to a more appropriate format as depicted in the J1939/71 standard. This is done by utilizing a series of `J1939Interpreter` classes. These classes provide a means of systematically convert messages via the following three methods:
 
 * **convert**: This is the main method. It takes a PDU message, converts the data into its message specific format as dictated by the J1939/71 standard, and places the data in an object designed for that message. The message-specific associated with all interpreters can be found in `include/jbus/j1939_struct.h`. For example, if the message is of type TURBO (or turbocharger), the object consists of attributes for the turbocharger speed and lube oil temperature. A pointer to the newly generated object is then returned by this methods for later used.
 * **import**: This method is used to parse the string PDU messages that may be stored using logging into an object. This is mainly for post-processing purposes and in order to convert strings of data printed data back into their structured format.
@@ -42,7 +42,7 @@ j1939_pdu_typ *pdu;  // a PDU message that has been identified to be TSC1 type
 void *interpreted_message = interpreters[TSC1]->convert(pdu)
 ```
 
-For examples of the J1939 interpreter being used, refer to the source files for [translating PDU messages]() and [reading J1939 messages from the CAN card]().
+For examples of the J1939 interpreter being used, refer to the source files for [translating PDU messages](https://github.com/AboudyKreidieh/truck-code/blob/master/src/translate_pdu.cpp) and [reading J1939 messages from the CAN card](https://github.com/AboudyKreidieh/truck-code/blob/master/src/rd_j1939.cpp).
 
 # Interpretable J1939 Messages
 Only a subset of the J1939 message are available within the truck-code framework. These messages are represented in the table below, with subsequent sections describing the constituents of each message and what specific values refer to.
