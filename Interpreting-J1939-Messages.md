@@ -5,18 +5,20 @@
 * [Interpretable J1939 Messages](#interpretable-j1939-messages)
 
 # Introduction
-J1939 is blank.
+In this page, we cover some of the basics of what a J1939 message is and how these messages can be used to decipher information on the current state of the trucks. In addition, this page provides a detailed description of each of the message attributes for the different J1939 message formats, as supplied in the J1939/71 standard.
 
 # Description of J1939 Messages
-**Add figure** sample j1939 message. All generic messages come in the form presented here, with the PDU format and PDU specific components dictating the type of message provided, and the trailing bytes depicting the content of the message.
+J1939 is a set of standards used by heavy duty vehicles (e.g. trucks) to support the passing of vehicle information in a systemic fashion via onboard data acquisition and communication devices, most commonly a CAN Communication Card. For an in depth overview of this standard, we recommend you review this helpful [introduction](https://www.kvaser.com/about-can/higher-layer-protocols/j1939-introduction/) and [overview](https://www.kvaser.com/about-can/higher-layer-protocols/j1939-standards-overview/). In the truck-code framework, J1939 messages are stored under a `j1939_pdu_typ` object. This object contains the following attributes:
 
 * **timestamp**: A timestamp object with attributes for the hour, minute, second, and millisecond. This may be used
-* **priority**:
-* **pdu\_format**:
-* **pdu\_specific**:
-* **src\_address**:
+* **priority**: value between 0 and 7 where 0 is the highest priority
+* **pdu\_format**: 0 to 255, has to do with the PGN
+* **pdu\_specific**: depends on PDU format
+* **src\_address**: message origin
 * **num\_bytes**: number of trailing bytes describing the specific message.
 * **data\_field[]**: list of integer values representing the content bytes of the message (maximum 8 bytes).
+
+All generic messages are provided from the CAN card in the form presented above and are later parsed to their message-specific format (as described in the next section). In to identify which format the message should adopt, the `pdu_format` and `pdu_specific` values are combined to form a unique Parameter Group Number, or PGN, value. All standard message formats supplied by the J1939 consist of a unique PGN values, a subset of which for the messages that are interpreted for the purposes of this framework can be found the "Interpretable J1939 Messages" section on this page.
 
 # Procedure for Interpreting Messages
 J1939 bus messages are low-level messages that are encoded and packetized to stream through a communication network; hence not readily usable. In order to convert these messages into a format that is human interpretable, this framework supports the conversion and decoding of PDU messages of in the format described in the previous section to a more appropriate format as depicted in the J1939/71 standard. This is done by utilizing a series of [J1939Interpreter classes](https://aboudykreidieh.github.io/truck-code/j1939__interpreters_8h.html) (one for each interpretable J1939 message format described in the next section), which provide a means of systematically converting messages via the following three methods:
