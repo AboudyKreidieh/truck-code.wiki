@@ -10,3 +10,7 @@ Welcome to the truck-code wiki!
 * [Setup Instructions](https://github.com/AboudyKreidieh/truck-code/wiki/Setup-Instructions)
 
 ## Usage
+
+## Developer Guide
+
+* [Installing Boost](https://github.com/AboudyKreidieh/truck-code/wiki/Installing-Boost)
