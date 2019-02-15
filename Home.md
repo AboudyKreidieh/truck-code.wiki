@@ -14,3 +14,4 @@ Welcome to the truck-code wiki!
 ## Developer's Guide
 
 * [Installing Boost](https://github.com/AboudyKreidieh/truck-code/wiki/Installing-Boost)
+* [Documentation](https://github.com/AboudyKreidieh/truck-code/wiki/Documentation)
