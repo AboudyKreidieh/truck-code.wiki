@@ -15,3 +15,4 @@ Welcome to the truck-code wiki!
 
 * [Installing Third Party Tools](https://github.com/AboudyKreidieh/truck-code/wiki/Installing-Third-Party-Tools)
 * [Documentation](https://github.com/AboudyKreidieh/truck-code/wiki/Documentation)
+* [Tests and Coverage](https://github.com/AboudyKreidieh/truck-code/wiki/Tests-and-Coverage)
