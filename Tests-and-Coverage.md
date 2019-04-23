@@ -24,7 +24,7 @@ BOOST_AUTO_TEST_SUITE( TestsName )
 
 BOOST_AUTO_TEST_CASE( test_name )
 {
-	// INSERT CODE HERE
+  // INSERT CODE HERE
 }
 
 BOOST_AUTO_TEST_SUITE_END()
@@ -46,50 +46,50 @@ BOOST_AUTO_TEST_SUITE( test_PDUInterpreter )
 
 BOOST_AUTO_TEST_CASE( test_print_pdu )
 {
-	// initialize variables
-	FILE* fp;
-	vector<string> expected;
-	PDUInterpreter* interpreter = new PDUInterpreter();
-	j1939_pdu_typ* pdu = new j1939_pdu_typ();
-	pdu->timestamp.hour = 23;
-	pdu->timestamp.minute = 59;
-	pdu->timestamp.second = 59;
-	pdu->timestamp.millisecond = 999;
-	pdu->priority = 0;
-	pdu->pdu_format = 1;
-	pdu->pdu_specific = 2;
-	pdu->src_address = 3;
-	for (int i=0; i<8; ++i)
-		pdu->data_field[i] = 4+i;
-	pdu->num_bytes = 8;
+  // initialize variables
+  FILE* fp;
+  vector<string> expected;
+  PDUInterpreter* interpreter = new PDUInterpreter();
+  j1939_pdu_typ* pdu = new j1939_pdu_typ();
+  pdu->timestamp.hour = 23;
+  pdu->timestamp.minute = 59;
+  pdu->timestamp.second = 59;
+  pdu->timestamp.millisecond = 999;
+  pdu->priority = 0;
+  pdu->pdu_format = 1;
+  pdu->pdu_specific = 2;
+  pdu->src_address = 3;
+  for (int i=0; i<8; ++i)
+    pdu->data_field[i] = 4+i;
+  pdu->num_bytes = 8;
 
-	// test the numeric case
+  // test the numeric case
   fp = fopen("/tmp/test.txt", "w");
-	expected = {
-    	"PDU 23:59:59.999 0 1 2 3 8 4 5 6 7 8 9 10 11"
-	};
-	interpreter->print((void*)pdu, fp, true);
-	fclose(fp);
-	BOOST_CHECK(check_import_match("/tmp/test.txt", expected));
+  expected = {
+    "PDU 23:59:59.999 0 1 2 3 8 4 5 6 7 8 9 10 11"
+  };
+  interpreter->print((void*)pdu, fp, true);
+  fclose(fp);
+  BOOST_CHECK(check_import_match("/tmp/test.txt", expected));
 
-	// test the non-numeric case
-    fp = fopen("/tmp/test.txt", "w");
-	expected = {
-		"PDU 23:59:59.999",
-		" Priority 0",
-		" Protocol Data Unit Format (PF) 1",
-		" PDU Specific (PS) 2",
-		" Source Address 3",
-		" Number of bytes 8",
-		" Data Field 4 5 6 7 8 9 10 11"
-	};
-	interpreter->print((void*)pdu, fp, false);
-	fclose(fp);
-	BOOST_CHECK(check_import_match("/tmp/test.txt", expected));
+  // test the non-numeric case
+  fp = fopen("/tmp/test.txt", "w");
+  expected = {
+    "PDU 23:59:59.999",
+    " Priority 0",
+    " Protocol Data Unit Format (PF) 1",
+    " PDU Specific (PS) 2",
+    " Source Address 3",
+    " Number of bytes 8",
+    " Data Field 4 5 6 7 8 9 10 11"
+  };
+  interpreter->print((void*)pdu, fp, false);
+  fclose(fp);
+  BOOST_CHECK(check_import_match("/tmp/test.txt", expected));
 
-	// free memory
-	delete pdu;
-	delete interpreter;
+  // free memory
+  delete pdu;
+  delete interpreter;
 }
 
 BOOST_AUTO_TEST_SUITE_END()
