@@ -1,16 +1,33 @@
 # Table of contents
 - [Introduction](#introduction)
+- [Installing Third Party Tools](#installing-third-party-tools)
 - [Writing New Tests](#writing-new-tests)
 - [Executing Tests](#executing-tests)
 - [Code Coverage](#code-coverage)
 
-## Introduction
+# Introduction
 
 This page details unit and integration test coverage within the `truck-code` computational framework. Unit and integration testing within the framework is conducted using [Boost.Test Framework](https://www.boost.org/doc/libs/1_43_0/libs/test/doc/html/utf.html), a popular tool for unit testing among C++ developers. This tool supports the inclusion of various types of assertions to check and match the expected and actual outputs of various methods. In addition, upon completion, the Boost Test framework provides a clear output log depicting which and whether any tests failed and what the specific failure was the result of (as seen in [this section](#executing-tests)).
 
-The remainder of this page is organized as follows. In the first section, we discuss how tests are and can be added to support the integration of new features. Then, in the second section, we explain how unit tests can be run on QNX-compatible devices to ensure that the framework is running correctly. Finally, in the last section we specify have the unit test coverage of the variable features and scripts can be analyzed to identify and account for potential vulnerabilities within the system.
+The remainder of this page is organized as follows. In the first section, we discuss how necessary packages such as Boost can be installed and integrated into the framework to support testing. The, in the second section, we discuss how tests are and can be added to support the integration of new features. In the third section, we explain how unit tests can be run on QNX-compatible devices to ensure that the framework is running correctly. Finally, in the last section we specify have the unit test coverage of the variable features and scripts can be analyzed to identify and account for potential vulnerabilities within the system.
 
-## Writing New Tests
+# Installing Third Party Tools
+
+Before you begin writing new tests or compiling old ones, you will need to install a version of Boost that is compatible with QNX 7.0. The procedure for doing so comes courtesy of https://github.com/bonewell/franca-capi-someip-sample/wiki/Build-for-QNX-7.0.
+
+First of all, begin by downloading Boost 1.55.0 from the following [link](https://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.gz/download). Once you have done so, install Boost's header files and static libraries by running the following commands:
+
+```
+tar -xvf boost_1_55_0.tar.gz
+cd boost_1_55_0
+patch -p1 < </path/to/truck-code>/boost.patch
+./bootstrap.sh
+./b2 install link=static toolset=qcc cxxflags="-Vgcc_ntox86_64" target-os=qnxnto --prefix=</path/to/truck-code>/thirdparty/boost
+```
+
+The include paths and created static objects will now be located in `</path/to/truck-code>/thirdparty/boost` under `include` and `libs`, respectively.
+
+# Writing New Tests
 
 Unit tests within the framework are written periodically to support new software features. As mentioned in the previous section, this is done using the Boost.Test Framework. A typical unit test, by definition, is designed to cover a single unit of code, consisting of either a few lines of code within the codebase or a single method. These tests can be found in `blank`. Integration tests, on the other hand, validate the functionality of several objects and methods once they are being run in unison to support the implementation of a single of multiple binaries and/or processes. These tests can be found in `blank`.
 
@@ -95,7 +112,7 @@ BOOST_AUTO_TEST_CASE( test_print_pdu )
 BOOST_AUTO_TEST_SUITE_END()
 ```
 
-## Executing Tests
+# Executing Tests
 
 
-## Code Coverage
+# Code Coverage
