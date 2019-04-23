@@ -17,6 +17,8 @@ Before you begin writing new tests or compiling old ones, you will need to insta
 
 First of all, begin by downloading Boost 1.55.0 from the following [link](https://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.gz/download). Once you have done so, install Boost's header files and static libraries by running the following commands:
 
+**Note:** Be sure to modify `</path/to/truck-code>` to match your actual path.
+
 ```
 tar -xvf boost_1_55_0.tar.gz
 cd boost_1_55_0
