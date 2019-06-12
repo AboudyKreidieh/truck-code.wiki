@@ -4,7 +4,7 @@
 * [Overview of QNX QDB](#overview-of-qnx-qdb)
   * [blank](#blank)
   * [Relevant Commands](#relevant-commands)
-* [Interacting with the truck-code database object](#interacting-with-the-truck-code-database-object)
+* [Interacting with the Database](#interacting-with-the-database)
 
 # Introduction
 
@@ -18,10 +18,10 @@ blank
 
 blank
 
-## Relevant commands
+## Relevant Commands
 
 blank
 
-# Interacting with the truck-code database object
+# Interacting with the Database
 
 blank
