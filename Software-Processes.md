@@ -4,7 +4,11 @@
 - [Communication Between Processes](#communication-between-processes)
 
 # Introduction
-The processes spread out within the truck-code framework are responsible for **blank**. An overview of the list of processes available within the framework can be seen in Figure 1 below. These
+The processes spread out within the truck-code framework are responsible for everything from data acquisition and logging to torque/brake control. A sketch of the general architecture and how the various software processes interact with one another can be seen in the figure below. Each of these processes are described in detail in the next section.
+
+![](https://github.com/AboudyKreidieh/truck-code/blob/master/resources/img/architecture.png)
+
+**TODO: figure**
 
 # Overview of Processes
 The below pages provide a detailed description of each of process available within the framework.
@@ -15,6 +19,7 @@ The below pages provide a detailed description of each of process available with
 * [comm](https://github.com/AboudyKreidieh/truck-code/wiki/comm)
 * [log](https://github.com/AboudyKreidieh/truck-code/wiki/log)
 * [sql2txt](https://github.com/AboudyKreidieh/truck-code/wiki/sql2txt)
+* [ctrl_long](https://github.com/AboudyKreidieh/truck-code/wiki/ctrl_long)
 * [dvi](https://github.com/AboudyKreidieh/truck-code/wiki/dvi)
 
 # Communication Between Processes

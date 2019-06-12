@@ -17,3 +17,4 @@ Welcome to the truck-code wiki!
 * [Tests and Coverage](https://github.com/AboudyKreidieh/truck-code/wiki/Tests-and-Coverage)
 * [Interacting with the Pub Sub Server](https://github.com/AboudyKreidieh/truck-code/wiki/Interacting-with-the-Pub-Sub-Server)
 * [QNX Database](https://github.com/AboudyKreidieh/truck-code/wiki/QNX-Database)
+* [Interpreting J1939 Messages](https://github.com/AboudyKreidieh/truck-code/wiki/Interpreting-J1939-Messages)
