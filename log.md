@@ -3,7 +3,7 @@ The `log` process is responsible for storing all messages that are received and 
 To initialize the logging procedure, simply type:
 
 ```
-log
+./log
 ```
 
 **TODO: add figures of it working.**
@@ -11,13 +11,13 @@ log
 If you would like to write the data to a different path, you can specify your desired path by using the `--logdir` argument:
 
 ```
-log --logdir /dev/qdb/newdb
+./log --logdir OUTFILE
 ```
 
 *NOTE*: This process will by default overwrite the data in any database that may have already created under the same file path. If you would like to avoid this, simply add the `--append` tag to your command, as follows:
 
 ```
-log --logdir /dev/qdb/newdb --append
+./log --logdir OUTFILE --append
 ```
 
 Once you are done logging information and would like to convert the data to a format that is more transferable to other devices, you can do so by using the [sql2txt](https://github.com/AboudyKreidieh/truck-code/wiki/sql2txt) process.
