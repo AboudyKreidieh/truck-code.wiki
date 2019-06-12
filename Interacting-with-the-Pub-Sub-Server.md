@@ -7,7 +7,7 @@
 
 # Introduction
 
-This page provides an overview of QNX's persistent publish/subscriber server and describes how the `truck-code` framework's API leverages this service to communicate messages between processes. This page will only provide a brief overview of PPS, for a more detailed description refer to this [resource](https://github.com/AboudyKreidieh/truck-code/blob/master/docs/resources/QNX_Persistent_Publish_Subscribe_Developers_Guide.pdf).
+This page provides an overview of QNX's persistent publish/subscriber server and describes how the `truck-code` framework's API leverages this service to communicate messages between processes. This page will only provide a brief overview of PPS, for a more detailed description refer to this [resource](https://github.com/AboudyKreidieh/truck-code/blob/master/resources/QNX_Persistent_Publish_Subscribe_Developers_Guide.pdf).
 
 # Overview of QNX PPS
 
