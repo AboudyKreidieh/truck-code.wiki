@@ -2,13 +2,8 @@ Welcome to the truck-code wiki!
 
 ## General
 
-* [Software Processes](https://github.com/AboudyKreidieh/truck-code/wiki/Software-Processes)
-
-## Installation
-
 * [Setup Instructions](https://github.com/AboudyKreidieh/truck-code/wiki/Setup-Instructions)
-
-## Usage
+* [Software Processes](https://github.com/AboudyKreidieh/truck-code/wiki/Software-Processes)
 
 ## Developer's Guide
 
