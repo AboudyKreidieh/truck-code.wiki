@@ -8,8 +8,6 @@ The processes spread out within the truck-code framework are responsible for eve
 
 ![](https://github.com/AboudyKreidieh/truck-code/blob/master/resources/img/architecture.png)
 
-**TODO: figure**
-
 # Overview of Processes
 The below pages provide a detailed description of each of process available within the framework.
 
