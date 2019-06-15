@@ -29,36 +29,38 @@ This object and unique attributes within the object can be created, modified, an
 
 ## Subscribing to Objects
 
-Subscriptions in PPS are handle by subscribing to individual objects. This can be done in one of two modes, *full* or *delta*. In full mode, the entire published object is returned whenever an subscriber calls for it. Alternately, in delta mode, only the attributes that have been added, modified, or deleted are returned to the subscriber. The latter method is used by this framework to ensure computational efficiency. For examples of how this is performed with the pps package, review the section of the resource in the introduction titled "Decoding PPS data" and check out our [source code](https://github.com/AboudyKreidieh/truck-code/blob/master/include/utils/subscribe.cpp) on subscribing to and updating messages.
+Subscriptions in PPS are handle by subscribing to individual objects. This can be done in one of two modes, *full* or *delta*. In full mode, the entire published object is returned whenever an subscriber calls for it. Alternately, in delta mode, only the attributes that have been added, modified, or deleted are returned to the subscriber. The former method is used by this framework to ensure computational efficiency. For examples of how this is performed with the pps package, review the section of the resource in the introduction titled "Decoding PPS data" and check out our [source code](https://github.com/AboudyKreidieh/truck-code/blob/master/include/utils/subscribe.cpp) on subscribing to and updating messages.
 
 # Sending and Receiving Messages
 
-Interfacing with the publish/subscribe server is abstracted in this framework and handled by the `PubSub` object located with `src/utils/pub_sub.h`. This object is responsible for creating connections with the the appropriate PPS objects and handle the sending and receiving of messages. This is particularly helpful is users and developers wish to augment the existing codebase with new processes and features. In order to create a new `PubSub` object, type:
+Interfacing with the publish/subscribe server is abstracted in this framework and handled by the `PubSub` object located with `src/utils/pub_sub.h`. This object is responsible for creating connections with the the appropriate PPS objects, the sending and receiving of messages via this connection. In order to create a new `PubSub` object, type:
 ```c++
 #include "utils/pub_sub.h"
 
-ps = PubSub()
+PubSub *ps = new PubSub()
 ```
 
-The `PubSub` object is designed to handle publishing and subsctibing to specific objects within the framework. The names of these objects can be found within the `SUBSCRIBE_ALLOWED` list within the same header file (see our documentation). In order to subscribe to one of these objects, simply type:
+The `PubSub` object is currently designed to handle publishing and subscribing certain J1939 messages. To subscribe a specific object, use the `subscribe` method with the input parameter being PGN number of the messages, as described in [include/jbus/j1939_utils.h](). For example, in you would like to subscribe to TSC1 messages, type:
 ```c++
-ps.subscribe("TSC1")
-```
-where *TSC1* can be replaced with other valid string variables. If an invalid variable is provided, the following error is raised:
-```
-Error: Variable "blank" cannot be subscribed.
-```
-where *blank* will be the name of the variable. In order to retrieve subscription results from all variables that have changed, type:
-```c++
-res = ps.get_subscription_results()
-```
-This will return list of pointers to variables, where the variables are the objects in the order they were subscribed.
+#include "jbus/j1939_utils.h"
 
-If alternatively you would like to use the `PubSub` object for publishing new messages within the server, this can be done by typing:
+ps->subscribe(TSC1)
+```
+Each `PubSub` object can subscribe to multiple J1939 messages. In order to retrieve subscription results from all variables that have changed, type:
+```c++
+res = ps->get_subscription_results()
+```
+This will return a `map<int, void*>` object, whose keys are the object number (i.e. PGN number of the J1939 message) and whose variables are the actual message. The TSC1 message, for example, could be extracted as follows:
 ```c++
 #include "jbus/j1939_struct.h"
 
-j1939_tsc1_typ *TSC1 = new j1939_tsc1_typ()
-ps.publish("TSC1", TSC1)
+j1939_tsc1_typ *tsc1_subscribed = res[TSC1]
 ```
-where, again, *TSC1* can be replaced with the appropriate object. If the object is not available in the `PUBLISH_ALLOWED` object, this will once again through an error message.
+**Warning**: The repository currently creates a new object every time this method is called. This needs to be resolved in future releases.
+
+If alternatively you would like to use the `PubSub` object for publishing new messages within the server, this can be done by typing:
+```c++
+j1939_tsc1_typ *tsc1_published = new j1939_tsc1_typ()
+ps->publish(TSC1, tsc1_published)
+```
+where, again, *tsc1* can be replaced with the appropriate object.
