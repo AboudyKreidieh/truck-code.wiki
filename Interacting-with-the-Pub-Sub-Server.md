@@ -40,7 +40,7 @@ Interfacing with the publish/subscribe server is abstracted in this framework an
 PubSub *ps = new PubSub()
 ```
 
-The `PubSub` object is currently designed to handle publishing and subscribing certain J1939 messages. To subscribe a specific object, use the `subscribe` method with the input parameter being PGN number of the messages, as described in [include/jbus/j1939_utils.h](). For example, in you would like to subscribe to TSC1 messages, type:
+The `PubSub` object is currently designed to handle publishing and subscribing certain J1939 messages. To subscribe a specific object, use the `subscribe` method with the input parameter being PGN number of the messages, as described in [include/jbus/j1939_utils.h](https://github.com/AboudyKreidieh/truck-code/blob/master/include/jbus/j1939_utils.h). For example, in you would like to subscribe to TSC1 messages, type:
 ```c++
 #include "jbus/j1939_utils.h"
 
@@ -63,4 +63,3 @@ If alternatively you would like to use the `PubSub` object for publishing new me
 j1939_tsc1_typ *tsc1_published = new j1939_tsc1_typ()
 ps->publish(TSC1, tsc1_published)
 ```
-where, again, *tsc1* can be replaced with the appropriate object.
